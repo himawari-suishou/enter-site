@@ -1,0 +1,37 @@
+{
+  "generator": "built-in image_gen",
+  "assets": [
+    {
+      "file": "logo_01_speed.png",
+      "prompt": "Use case: logo-brand. Create ONE professional Japanese light novel release news website logo. Exact main text 「エンター」, small secondary text ENTER. Bold forward-leaning custom katakana lettering, exciting editorial speed, an integrated angular E and enter-arrow symbol. Orange #ff6a00, charcoal black, white highlights. Crisp flat vector-like shapes, highly legible Japanese, horizontal centered complete lockup with generous safe margin. Transparent background, no mockup, no extra words, no watermark."
+    },
+    {
+      "file": "logo_02_bookdoor.png",
+      "prompt": "Use case: logo-brand. ONE refined playful logo for Japanese light novel discovery website. Exact text 「エンター」 and secondary ENTER. An open book cleverly forming an inviting doorway, a small orange spark inside. Rounded geometric readable Japanese custom lettering. Orange #ff6a00 and deep charcoal, tasteful clean flat vector aesthetic. Horizontal centered whole lockup, generous margins, transparent background. No mockup, no slogan, no watermark."
+    },
+    {
+      "file": "logo_03_pop.png",
+      "prompt": "Use case: logo-brand. ONE energetic kawaii Japanese light-novel news brand logo, exact large text 「エンター」 with small ENTER. Chunky rounded katakana with thick dark outlines, orange fill, cream-white highlights, small stars and a speech balloon integrated with the lettering. Stylish anime bookstore signage energy, compact horizontal silhouette. Clean professional flat graphic, readable at small size, full logo with margins. Transparent background. No existing brand marks, no mockup, no other text."
+    },
+    {
+      "file": "logo_04_key.png",
+      "prompt": "Use case: logo-brand. ONE minimalist smart logo for Japanese light novel news website. Exact text 「エンター」 and small ENTER. A distinctive orange keyboard Enter-key symbol merged with a book page, adjacent clean bold geometric katakana in near-black. Digital portal and reading motif. Flat crisp professional vector-like design, balanced wide horizontal lockup, ample margins. Transparent background, no photographic mockup, no additional words."
+    },
+    {
+      "file": "logo_05_emblem.png",
+      "prompt": "Use case: logo-brand. ONE friendly literary badge logo for Japanese light novel new release guide. Exact main text 「エンター」 and small ENTER. Compact circular orange seal enclosing an open book and rising star, text set boldly across the lower central ribbon, contemporary bookstore club identity. Orange #ff6a00, charcoal, cream-white. Crisp elegant flat illustration and beautifully legible katakana. Entire emblem centered with margins, transparent background. No mockup, no additional words."
+    },
+    {
+      "file": "illustration_01_festival.png",
+      "prompt": "Use case: illustration-story. Create a polished wide landscape anime key visual for a Japanese light novel news website, lively welcoming specialty manga bookstore mascot energy. Entirely original characters, not existing store mascots. Three young adult female bookstore mascots and one tiny round orange book spirit joyfully celebrating new books: an energetic orange short-haired woman with a white-and-orange bookstore apron and star hairclip holding up a novel; a composed teal bob-haired woman with round glasses and navy pinafore carrying a book stack; a cheerful pink ponytail woman with cream cardigan and orange ribbon pointing excitedly at a book. Fully clothed wholesome charming cute anime design, expressive faces, lively gestures, clear distinct silhouettes, correct hands. Book festival storefront background, paper confetti, orange banners with no writing, colorful books with abstract covers. Clean professional anime linework, rich cel shading, warm light, orange and cream dominant with teal pink accents. Wide 3:2 composition, full coherent scene, no text, no logos, no watermark."
+    },
+    {
+      "file": "illustration_02_reading.png",
+      "prompt": "Use case: illustration-story. Wide landscape polished anime illustration for light novel website. Original recurring bookstore mascot ensemble: young adult woman with short orange hair, star hairclip, white-orange apron; young adult woman with teal bob hair, round glasses, navy pinafore; young adult woman with pink ponytail, cream cardigan, orange ribbon; tiny round orange book spirit. They excitedly share a new novel around a cozy bookstore reading table: orange-haired host leaning forward in delight, teal-haired reader pointing at a page, pink-haired friend laughing with a hand near her face, spirit peeking over a book. Spirited friendly banter and vivid expressions, wholesome fully clothed adults, hands anatomically coherent. Curving bookshelves, paper stars, warm sunbeams, tea cups and neat book piles. High quality Japanese commercial anime artwork, crisp lineart and cel shading, inviting orange cream teal pink palette. 3:2 landscape, no text or logos, no watermark."
+    },
+    {
+      "file": "illustration_03_parade.png",
+      "prompt": "Use case: illustration-story. Create a wide landscape kawaii chibi anime illustration of an original bookstore mascot cast in a joyful new-books parade, useful for Japanese light novel website banner. Three clearly adult-designed characters rendered in super-deformed chibi proportions: short orange-haired energetic bookstore host with star clip and white-orange apron, teal bob-haired bespectacled librarian in navy pinafore, pink ponytailed reader in cream cardigan and orange ribbon. They laugh and wave, carry stacks of colorful novels and present an open book, with a tiny round orange book spirit bouncing alongside them. Playful motion and cheerful group interaction, full bodies all visible, nonsexual fully clothed, distinct original designs. Orange ribbon arcs, stars and flying book-page motifs against a clean warm cream background, generous negative space at upper edge. Polished clean linework, cute expressive eyes, cel shaded, orange teal pink palette, 3:2 landscape. No words, no logos, no watermark."
+    }
+  ]
+}

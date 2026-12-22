@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンター | 最新情報をみんなにお届け！</title>
+<meta name="description" content="ライトノベルの新刊速報・予約・発売情報をまとめてお届けするサイト「エンター」">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">E</span>
+      <span class="logo-text">エンター<small>ENTER</small></span>
+    </a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span><span></span><span></span></button>
+    <nav id="gnav" class="gnav">
+      <a href="#news"><span>NEWS</span>新刊速報</a>
+      <a href="#reserve"><span>RESERVE</span>予約受付中</a>
+      <a href="#onsale"><span>ON SALE</span>発売中</a>
+      <a href="#about"><span>ABOUT</span>このサイトについて</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-stripes"></div>
+  <div class="inner hero-inner">
+    <p class="hero-en">LIGHT NOVEL RELEASE INFORMATION</p>
+    <h1 class="hero-title">エンター</h1>
+    <p class="hero-catch">最新情報をみんなにお届け！</p>
+    <div class="hero-stats">
+      <a href="#news"><b id="count-news">0</b><span>新刊速報</span></a>
+      <a href="#reserve"><b id="count-reserve">0</b><span>予約受付中</span></a>
+      <a href="#onsale"><b id="count-onsale">0</b><span>発売中</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-in">
+    <span>UPDATE <b id="updated"></b></span>
+    <span>新刊速報・予約開始・発売情報を随時更新中！</span>
+    <span>情報ソースは各出版社・レーベルの公式ページです（ページ下部にまとめて掲載）</span>
+  </div>
+</div>
+
+<noscript><p style="padding:16px;text-align:center">新刊一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
+<main>
+  <div class="inner">
+    <section class="labels-wrap" aria-labelledby="labels-ttl">
+      <h2 id="labels-ttl" class="labels-ttl"><span class="en">LABELS</span><span class="ja">レーベル</span></h2>
+      <p id="label-notice" class="label-notice" aria-live="polite"></p>
+      <ul id="label-icons" class="label-icons"></ul>
+    </section>
+
+    <section id="news" class="sec">
+      <h2 class="sec-ttl"><span class="en">NEWS</span><span class="ja">新刊速報</span></h2>
+      <p class="sec-lead">発表されたばかりの新刊情報です。タイトルから公式の情報ページへ移動できます。</p>
+      <ul id="news-list" class="news-list"></ul>
+    </section>
+
+    <section id="reserve" class="sec">
+      <h2 class="sec-ttl"><span class="en">RESERVE</span><span class="ja">予約受付中</span></h2>
+      <p class="sec-lead">Amazonで予約が始まった作品です。</p>
+      <div id="reserve-grid" class="amz-grid"></div>
+    </section>
+
+    <section id="onsale" class="sec">
+      <h2 class="sec-ttl"><span class="en">ON SALE</span><span class="ja">発売中</span></h2>
+      <p class="sec-lead">発売された新刊です。</p>
+      <div id="onsale-grid" class="amz-grid"></div>
+    </section>
+
+    <section id="about" class="sec about">
+      <h2 class="sec-ttl"><span class="en">ABOUT</span><span class="ja">このサイトについて</span></h2>
+      <p>「エンター」は、ライトノベルの新刊情報をまとめてお届けするサイトです。出版社・レーベルの公式ページを中心に情報を集め、複数の情報で裏付けを取って掲載しています。</p>
+      <p>発売日や内容は変更になる場合があります。最新・正確な情報は各公式ページをご確認ください。</p>
+      <p class="note">※当サイトはAmazonアソシエイト・プログラムを利用する予定です。</p>
+    </section>
+
+    <section id="sources" class="sec sources">
+      <h2 class="sec-ttl"><span class="en">SOURCES</span><span class="ja">情報ソース</span></h2>
+      <p class="sec-lead">掲載している新刊情報の出典です（表示中の作品の分）。</p>
+      <ul id="source-list" class="source-list"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="f-logo">エンター</p>
+    <p class="f-catch">最新情報をみんなにお届け！</p>
+    <p class="copy">&copy; 2026 エンター</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

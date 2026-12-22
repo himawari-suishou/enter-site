@@ -1,0 +1,66 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const c = require('../js/catalog.js');
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync('js/data.js', 'utf8') + ';globalThis.books=BOOKS;', ctx);
+test('発売日・予約確認・告知を別々に判定する', () => {
+  assert.equal(c.statusOf({date:'2026-11-18'}, '2026-11-18'), 'onsale');
+  assert.equal(c.statusOf({date:'2026-11-19',isbn:'9784049523010'}, '2026-11-18'), 'news');
+  assert.equal(c.statusOf({date:'2026-11-19',isbn:'9784049523010',reservationConfirmed:true}, '2026-11-18'), 'reserve');
+  assert.equal(c.statusOf({date:'2026-11'}, '2026-11-18'), 'news');
+  assert.equal(c.statusOf({date:'2026-11-01',kind:'announcement'}, '2026-11-18'), 'news');
+});
+test('日本時間の午前0時に発売状態が切り替わる', () => {
+  const b = {date:'2026-11-18',asin:'4049523019',reservationConfirmed:true};
+  assert.equal(c.statusOf(b,c.todayJst(new Date('2026-11-17T14:59:59Z'))),'reserve');
+  assert.equal(c.statusOf(b,c.todayJst(new Date('2026-11-17T15:00:00Z'))),'onsale');
+});
+test('ISBNの検証と変換、不正URL・日付の拒否', () => {
+  assert.equal(c.isbn13to10('978-4-04-952301-0'),'4049523019');
+  assert.equal(c.isbn13to10('9784049523011'),null);
+  assert.equal(c.isbn13to10('9791234567896'),null);
+  assert.equal(c.parseDate('2026-02-30'),null);
+  assert.equal(c.parseDate('2026-13'),null);
+  assert.equal(c.safeUrl('javascript:alert(1)'),'#');
+});
+test('全掲載データの形式・重複・延期情報を検証する', () => {
+  const seen = new Set();
+  for (const b of ctx.books) {
+    assert.ok(c.parseDate(b.date),b.title);
+    assert.notEqual(c.safeUrl(b.source.url),'#',b.title);
+    if (b.isbn) assert.ok(c.isbn13to10(b.isbn),b.title);
+    if (b.asin) assert.match(b.asin,/^[A-Z0-9]{10}$/);
+    assert.ok(!seen.has(b.title),b.title); seen.add(b.title);
+  }
+  const delayed = ctx.books.find(b => b.title === '金より重い恋はないっ！');
+  assert.equal(delayed.date,'2027-01-08');
+  assert.equal(c.statusOf(delayed,'2026-11-18'),'news');
+  assert.equal(ctx.books.filter(b => c.statusOf(b,'2026-11-18') === 'onsale').length,11);
+});
+test('画面描画・絞り込み・空状態・メニューを実行検証する', () => {
+  const elements = new Map();
+  function el(id) {
+    if (!elements.has(id)) elements.set(id,{innerHTML:'',textContent:'',attrs:{},events:{},classList:{toggle(){}},addEventListener(k,v){this.events[k]=v;},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];},querySelectorAll(){return [];},focus(){}});
+    return elements.get(id);
+  }
+  const events={};
+  const doc = {getElementById:el,body:el('body'),querySelectorAll(){return [];},addEventListener(k,v){events[k]=v;}};
+  const context=vm.createContext({Catalog:{...c,statusOf:b=>c.statusOf(b,'2026-11-18')},document:doc,window:{matchMedia(){return {addEventListener(){}};}},setInterval(){}});
+  vm.runInContext(fs.readFileSync('js/data.js','utf8')+fs.readFileSync('js/main.js','utf8'),context);
+  assert.equal(el('count-onsale').textContent,11);
+  assert.equal(el('count-reserve').textContent,25);
+  assert.equal(el('count-news').textContent,17);
+  const btn={dataset:{l:'DREノベルス'}};
+  el('label-filter').events.click({target:{closest(){return btn;}}});
+  assert.equal(el('count-news').textContent,1);
+  assert.equal(el('count-onsale').textContent,0);
+  assert.match(el('onsale-grid').innerHTML,/該当する作品はありません/);
+  assert.match(el('news-list').innerHTML,/悪役令嬢の流儀/);
+  assert.doesNotMatch(el('news-list').innerHTML,/姫騎士/);
+  el('menu-toggle').events.click();
+  assert.equal(el('menu-toggle').attrs['aria-expanded'],'true');
+  events.keydown({key:'Escape'});
+  assert.equal(el('menu-toggle').attrs['aria-expanded'],'false');
+});

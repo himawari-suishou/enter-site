@@ -1,0 +1,82 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const c = require('../js/catalog.js');
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync('js/data.js', 'utf8') + ';globalThis.books=BOOKS;', ctx);
+test('発売日・予約確認・告知を別々に判定する', () => {
+  assert.equal(c.statusOf({date:'2026-11-18'}, '2026-11-18'), 'onsale');
+  assert.equal(c.statusOf({date:'2026-11-19',isbn:'9784049523010'}, '2026-11-18'), 'news');
+  assert.equal(c.statusOf({date:'2026-11-19',isbn:'9784049523010',reservationConfirmed:true}, '2026-11-18'), 'reserve');
+  assert.equal(c.statusOf({date:'2026-11'}, '2026-11-18'), 'news');
+  assert.equal(c.statusOf({date:'2026-11-01',kind:'announcement'}, '2026-11-18'), 'news');
+});
+test('日本時間の午前0時に発売状態が切り替わる', () => {
+  const b = {date:'2026-11-18',asin:'4049523019',reservationConfirmed:true};
+  assert.equal(c.statusOf(b,c.todayJst(new Date('2026-11-17T14:59:59Z'))),'reserve');
+  assert.equal(c.statusOf(b,c.todayJst(new Date('2026-11-17T15:00:00Z'))),'onsale');
+});
+test('ISBNの検証と変換、不正URL・日付の拒否', () => {
+  assert.equal(c.isbn13to10('978-4-04-952301-0'),'4049523019');
+  assert.equal(c.isbn13to10('9784049523011'),null);
+  assert.equal(c.isbn13to10('9791234567896'),null);
+  assert.equal(c.parseDate('2026-02-30'),null);
+  assert.equal(c.parseDate('2026-13'),null);
+  assert.equal(c.safeUrl('javascript:alert(1)'),'#');
+});
+test('全掲載データの形式・重複・延期情報を検証する', () => {
+  const seen = new Set();
+  for (const b of ctx.books) {
+    assert.ok(c.parseDate(b.date),b.title);
+    assert.notEqual(c.safeUrl(b.source.url),'#',b.title);
+    if (b.isbn) assert.ok(c.isbn13to10(b.isbn),b.title);
+    if (b.asin) assert.match(b.asin,/^[A-Z0-9]{10}$/);
+    assert.ok(!seen.has(b.title),b.title); seen.add(b.title);
+  }
+  const delayed = ctx.books.find(b => b.title === '金より重い恋はないっ！');
+  assert.equal(delayed.date,'2027-01-08');
+  assert.equal(c.statusOf(delayed,'2026-11-18'),'news');
+  assert.equal(ctx.books.filter(b => c.statusOf(b,'2026-11-18') === 'onsale').length,21);
+});
+test('画面描画・レーベルアイコン・メニューを実行検証する', () => {
+  const elements = new Map();
+  function el(id) {
+    if (!elements.has(id)) elements.set(id,{innerHTML:'',textContent:'',attrs:{},events:{},classList:{toggle(){}},addEventListener(k,v){this.events[k]=v;},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];},querySelectorAll(){return [];},focus(){}});
+    return elements.get(id);
+  }
+  const events={};
+  const doc = {getElementById:el,body:el('body'),querySelectorAll(){return [];},addEventListener(k,v){events[k]=v;}};
+  const context=vm.createContext({Catalog:{...c,todayJst:()=>'2026-11-20',statusOf:b=>c.statusOf(b,'2026-11-18')},document:doc,window:{matchMedia(){return {addEventListener(){}};}},setInterval(){}});
+  vm.runInContext(fs.readFileSync('js/data.js','utf8')+fs.readFileSync('js/main.js','utf8'),context);
+  assert.equal(el('count-onsale').textContent,21);
+  assert.equal(el('count-reserve').textContent,31);
+  assert.equal(el('count-news').textContent,109);
+  const icons = el('label-icons').innerHTML;
+  assert.match(icons, /label-icon is-new[^>]*title="一迅社文庫アイリス/);
+  assert.match(icons, /label-icon"[^>]*title="DREノベルス"/);
+  assert.match(el('label-notice').textContent, /レーベルに新着情報があります/);
+  el('menu-toggle').events.click();
+  assert.equal(el('menu-toggle').attrs['aria-expanded'],'true');
+  events.keydown({key:'Escape'});
+  assert.equal(el('menu-toggle').attrs['aria-expanded'],'false');
+});
+
+test('index.htmlが必要なスクリプトと表示枠をすべて読み込む', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  const order = ['js/data.js', 'js/catalog.js', 'js/main.js'].map(f => html.indexOf('src="' + f + '"'));
+  order.forEach((i, k) => assert.ok(i > 0, ['data.js','catalog.js','main.js'][k] + ' が読み込まれていません'));
+  assert.ok(order[0] < order[1] && order[1] < order[2], 'スクリプトの読み込み順が違います');
+  for (const id of ['news-list','reserve-grid','onsale-grid','count-news','count-reserve','count-onsale','updated','label-icons','label-notice','menu-toggle'])
+    assert.ok(html.includes('id="' + id + '"'), id + ' がありません');
+});
+
+test('新着判定は掲載日から指定日数の間だけ', () => {
+  const b = { added: '2026-11-20' };
+  assert.equal(c.isNew(b, '2026-11-20', 7), true);
+  assert.equal(c.isNew(b, '2026-11-26', 7), true);
+  assert.equal(c.isNew(b, '2026-11-27', 7), false);
+  assert.equal(c.isNew(b, '2026-11-19', 7), false);
+  assert.equal(c.isNew({}, '2026-11-20', 7), false);
+  assert.equal(c.labelShort('富士見ファンタジア文庫'), '富士見F');
+});
