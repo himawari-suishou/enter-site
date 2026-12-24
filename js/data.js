@@ -28,7 +28,7 @@
    ・それ以外                           → 「新刊速報」 タイトル＋情報ソースのリンク
    ============================================================ */
 
-const SITE_UPDATED = "2026-12-24";
+const SITE_UPDATED = "2026-12-25";
 
 /* Amazonアソシエイトのトラッキングタグ（取得したら入れる。例："enter-22"） */
 const AMAZON_TAG = "";
@@ -151,10 +151,10 @@ const BOOKS = [
     source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" }, isbn: "9784094611991", reservationConfirmed: true, amazonChecked: "2026-11-20" },
   { title: "妖怪食堂へようこそ！", added: "2026-12-21", label: "ガガガ文庫", date: "2027-02-18",
     source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" }, note: "2027年1月18日発売予定から2027年2月18日に変更（公式の刊行予定で2月刊に掲載）" },
-  { title: "リディア様は冷徹魔王をもう辞めたい！～側近の俺にだけ甘えてくるポンコツ幼馴染～", added: "2026-11-18", label: "ガガガ文庫", date: "2027-01-18",
-    source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" } },
-  { title: "転生したらヴァイキングの農民でした。文化勝利を目指します", added: "2026-11-18", label: "ガガガブックス", date: "2027-01-18",
-    source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" } },
+  { title: "リディア様は冷徹魔王をもう辞めたい！～側近の俺にだけ甘えてくるポンコツ幼馴染～", added: "2026-12-25", label: "ガガガ文庫", date: "2027-01-18",
+    source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" }, isbn: "9784094533217" },
+  { title: "転生したらヴァイキングの農民でした。文化勝利を目指します", added: "2026-12-25", label: "ガガガブックス", date: "2027-01-18",
+    source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" }, isbn: "9784094612059" },
   { title: "そこにあるもの", added: "2026-12-21", label: "ガガガ文庫", date: "2027-02-18",
     source: { name: "ガガガ文庫公式", url: "https://gagagabunko.jp/release/index.html" } },
   { title: "時と四季", added: "2026-12-21", label: "ガガガ文庫", date: "2027-02-18",
@@ -357,7 +357,7 @@ const BOOKS = [
   { title: "巡礼中の聖女をもてなしたら家に居着いて旅立たないんだが", added: "2026-11-20", label: "角川スニーカー文庫", date: "2027-01-29",
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002118/" },
     check: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, amazonAsin: "4041181526", reservationConfirmed: true, amazonChecked: "2026-11-20" },
-  { title: "世界を救った勇者のセカンドライフ", added: "2026-11-20", label: "角川スニーカー文庫", date: "2027-01-29",
+  { title: "世界を救った後は、兵器として扱われていた聖女を幸せにするために辺境で生きようと思います", added: "2026-12-25", label: "角川スニーカー文庫", date: "2027-01-29",
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322405000113/" },
     check: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, amazonAsin: "4041153174", reservationConfirmed: true, amazonChecked: "2026-11-20" },
   { title: "どうせ死ぬと思ったから最期にデレたのに", added: "2026-11-20", label: "角川スニーカー文庫", date: "2027-01-29",
@@ -893,16 +893,16 @@ const BOOKS = [
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/calendar/?label=330" }, isbn: "9784049168860", reservationConfirmed: true, amazonChecked: "2026-11-27" },
   { title: "アラサーからのダンジョン探索２ 英雄は目指さない。マイペースに遊びながら稼ぎます。", added: "2026-11-27", label: "ドラゴンノベルス", date: "2027-02-05",
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/calendar/" }, isbn: "9784040766638", reservationConfirmed: true, amazonChecked: "2026-11-27" },
-  { title: "僕は今すぐ前世の記憶を捨てたい。 9　～憧れの田舎は人外魔境でした～", added: "2026-11-27", label: "TOブックス", date: "2027-02-10",
-    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents?release_date_from=2027-02-01&release_date_to=2027-02-28&sp%5Blightnovel%5D=1" }, amazonNone: true, amazonChecked: "2026-11-27" },
+  { title: "僕は今すぐ前世の記憶を捨てたい。 9　～憧れの田舎は人外魔境でした～", added: "2026-12-25", label: "TOブックス", date: "2027-02-10",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23288" }, isbn: "9784868543077", amazonNone: true, amazonChecked: "2026-11-27" },
   { title: "転生難民少女は市民権を０から目指して働きます！ 9", added: "2026-11-27", label: "TOブックス", date: "2027-02-10",
     source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23290" }, isbn: "9784868543091", reservationConfirmed: true, amazonChecked: "2026-11-27" },
   { title: "商人令嬢はお金の力で無双する 9", added: "2026-11-27", label: "TOブックス", date: "2027-02-10",
     source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents?release_date_from=2027-02-01&release_date_to=2027-02-28&sp%5Blightnovel%5D=1" }, isbn: "9784868543060", reservationConfirmed: true, amazonChecked: "2026-11-27" },
   { title: "ポーション屋の事情　～聖魔法使いの少女は、最強ポーションで大好きな人達に恩返しします！～", added: "2026-11-27", label: "TOブックス", date: "2027-02-10",
     source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23289" }, isbn: "9784868543084", amazonNone: true, amazonChecked: "2026-11-27" },
-  { title: "悪役の王女に転生したけど、隠しキャラが隠れてない。 12", added: "2026-11-27", label: "Celicaノベルス", date: "2027-02-01",
-    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents?release_date_from=2027-02-01&release_date_to=2027-02-28&sp%5Blightnovel%5D=1" }, amazonNone: true, amazonChecked: "2026-11-27" },
+  { title: "悪役の王女に転生したけど、隠しキャラが隠れてない。 12", added: "2026-12-25", label: "Celicaノベルス", date: "2027-02-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23275" }, isbn: "9784868543022", amazonNone: true, amazonChecked: "2026-11-27" },
   { title: "代筆令嬢リゼットはくじけない 2　～あなたの代筆はもうやめにします～", added: "2026-11-27", label: "Celicaノベルス", date: "2027-02-01",
     source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23276" }, isbn: "9784868543046", reservationConfirmed: true, amazonChecked: "2026-11-27" },
   { title: "悪党一家の愛娘、転生先も乙女ゲームの極道令嬢でした。番外編小説集　～ドラマCD編～", added: "2026-11-27", label: "Celicaノベルス", date: "2027-02-01",
@@ -1069,6 +1069,21 @@ const BOOKS = [
     source: { name: "ヒーロー文庫公式", url: "https://herobunko.com/news/18794/" } },
   { title: "バーチャル美少年ダンジョンチューバー 1", added: "2026-12-16", label: "ヒーロー文庫", date: "2026-12-28",
     source: { name: "ヒーロー文庫公式", url: "https://herobunko.com/news/18780/" } },
+  /* ---------- 2026-12-25 更新チェックで追加（TOブックス公式／Amazon未確認） ---------- */
+  { title: "水属性の魔法使い　第三部　東方諸国編EX", added: "2026-12-25", label: "LEVINノベルス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23482" }, isbn: "9784868543107" },
+  { title: "やり込んだ乙女ゲームの悪役モブですが、断罪は嫌なので真っ当に生きます16", added: "2026-12-25", label: "LEVINノベルス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23483" }, isbn: "9784868543114" },
+  { title: "冒険者アル7 あいつの魔法はおかしい", added: "2026-12-25", label: "LEVINノベルス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23484" }, isbn: "9784868543121" },
+  { title: "追放された職業【男子高校生】ですが、聖女スキルを隠して友だちと旅します。4", added: "2026-12-25", label: "LEVINノベルス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23487" }, isbn: "9784868543145" },
+  { title: "蒼焔の魔女4", added: "2026-12-25", label: "LEVINノベルス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23485" }, isbn: "9784868543138" },
+  { title: "この世界には築城士という職業は無かった", added: "2026-12-25", label: "LEVINノベルス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23488" }, isbn: "9784868543152" },
+  { title: "小説 幻想水滸伝 The Anime", added: "2026-12-25", label: "TOブックス", date: "2027-02-15",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23489" }, isbn: "9784868543169" },
   /* ---------- 2026-12-24 更新チェックで追加（TOブックス公式・アルファポリス公式・レジーナブックス公式／Amazon未確認） ---------- */
   { title: "ティアムーン帝国物語２０～断頭台から始まる、姫の転生逆転ストーリー～", added: "2026-12-24", label: "TOブックス", date: "2027-03-10",
     source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23590" }, isbn: "9784868543428" },
