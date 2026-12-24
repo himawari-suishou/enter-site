@@ -4,3 +4,5 @@ Disallow: /backups/
 Disallow: /tests/
 Disallow: /tools/
 Disallow: /素材/
+
+Sitemap: https://enter-site.jp/sitemap.xml
