@@ -28,7 +28,7 @@
    ・それ以外                           → 「新刊速報」 タイトル＋情報ソースのリンク
    ============================================================ */
 
-const SITE_UPDATED = "2026-12-21";
+const SITE_UPDATED = "2026-12-24";
 
 /* Amazonアソシエイトのトラッキングタグ（取得したら入れる。例："enter-22"） */
 const AMAZON_TAG = "";
@@ -1069,4 +1069,47 @@ const BOOKS = [
     source: { name: "ヒーロー文庫公式", url: "https://herobunko.com/news/18794/" } },
   { title: "バーチャル美少年ダンジョンチューバー 1", added: "2026-12-16", label: "ヒーロー文庫", date: "2026-12-28",
     source: { name: "ヒーロー文庫公式", url: "https://herobunko.com/news/18780/" } },
+  /* ---------- 2026-12-24 更新チェックで追加（TOブックス公式・アルファポリス公式・レジーナブックス公式／Amazon未確認） ---------- */
+  { title: "ティアムーン帝国物語２０～断頭台から始まる、姫の転生逆転ストーリー～", added: "2026-12-24", label: "TOブックス", date: "2027-03-10",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23590" }, isbn: "9784868543428" },
+  { title: "異世界転生したら辺境伯令嬢だった～推しと共に生きる辺境生活～5", added: "2026-12-24", label: "TOブックス", date: "2027-03-10",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23591" }, isbn: "9784868543435" },
+  { title: "捨てられ公爵夫人は、平穏な生活をお望みのようです6", added: "2026-12-24", label: "TOブックス", date: "2027-03-10",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23589" }, isbn: "9784868543411" },
+  { title: "この世界の顔面偏差値が高すぎて目が痛い12", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23577" }, isbn: "9784868543343" },
+  { title: "没落伯爵令嬢は家族を養いたい10", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23575" }, isbn: "9784868543336" },
+  { title: "転生したオバサンは、枯れヒロイン目指して仕事に生きます！5", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23579" }, isbn: "9784868543367" },
+  { title: "さようなら、家族の皆さま4～不要だと捨てられた妻は、精霊王の愛し子でした～", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23578" }, isbn: "9784868543350" },
+  { title: "愛なんかいらない。幸せになれなくてもいい。～お母様、悪いけど私の為に悪者になって～3", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23580" }, isbn: "9784868543374" },
+  { title: "望み通り、捨てられましょう2", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23581" }, isbn: "9784868543381" },
+  { title: "引きこもり令嬢と呼ばれていますが、自由を謳歌しています", added: "2026-12-24", label: "Celicaノベルス", date: "2027-03-01",
+    source: { name: "TOブックス公式", url: "https://www.tobooks.jp/contents/23583" }, isbn: "9784868543398" },
+  { title: "厄災の悪役令嬢レティシア・ドンバッセル 3", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "ダンジョンで迷惑配信者をやっていた俺、うっかり良い人バレして鬼バズる", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "世界最強の公爵様は娘が可愛くて仕方ない 2", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "合成師 2　最強スキルに覚醒したおっさん、第二の人生を気ままに生きる", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "世界最強の真祖竜に転生しました！ 3　～でも目指すのは自由気ままな暮らしです～", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "神のミスで転生したけど、幼女化しちゃった！ 3　神具【調薬釜】で、異世界ライフを楽しもう！", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "45歳のおっさん、異世界召喚に巻き込まれる 4", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "ちっちゃくなった俺の異世界攻略 2", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "死に役転生　悪役貴族三男は冤罪処刑エンドが嫌なので、本編が始まる前に全力で回避することにした。", added: "2026-12-24", label: "アルファポリス", date: "2027-01",
+    source: { name: "アルファポリス公式", url: "https://www.alphapolis.co.jp/book/coming_soon" }, note: "公式は「2027年1月上旬頃刊行予定」" },
+  { title: "私はあなたの正妻にはなりません。どうぞ愛する人とお幸せに。", added: "2026-12-24", label: "レジーナブックス", date: "2027-01-29",
+    source: { name: "レジーナブックス公式", url: "https://regina.alphapolis.co.jp/recently/tankou" }, note: "公式は「2027年01月29日頃出荷予定」" },
+  { title: "お認めください、あなたは彼に選ばれなかったのです", added: "2026-12-24", label: "レジーナブックス", date: "2027-01-29",
+    source: { name: "レジーナブックス公式", url: "https://regina.alphapolis.co.jp/recently/tankou" }, note: "公式は「2027年01月29日頃出荷予定」" },
 ];
