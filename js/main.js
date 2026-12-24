@@ -201,7 +201,13 @@
   const labelToggle = document.getElementById("label-toggle");
   if (labelToggle) labelToggle.addEventListener("click", () => { labelsOpen = !labelsOpen; applyFold(); });
   let foldTimer = null;
-  window.addEventListener && window.addEventListener("resize", () => { clearTimeout(foldTimer); foldTimer = setTimeout(applyFold, 150); });
+  // スマホではスクロールでアドレスバーが出入りするたびに resize が起きるので、横幅が変わったときだけ折りたたみを計算し直す
+  let foldWidth = window.innerWidth;
+  window.addEventListener && window.addEventListener("resize", () => {
+    if (window.innerWidth === foldWidth) return;
+    foldWidth = window.innerWidth;
+    clearTimeout(foldTimer); foldTimer = setTimeout(applyFold, 150);
+  });
   // ページを開いたまま日付が変わっても日本時間の発売状態を更新。
   let renderedDay = Catalog.todayJst();
   function refreshDay() {

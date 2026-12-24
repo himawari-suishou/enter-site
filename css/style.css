@@ -1,5 +1,7 @@
 /* ===== エンター スタイル ===== */
 :root{
+  /* 日本語は端末の標準フォント（Webフォントの日本語は文字ごとに分割読み込みされ、届くたびに文字幅が変わって画面がずれるため使わない） */
+  --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","BIZ UDPGothic","Meiryo",sans-serif;
   --orange:#ff6a00;
   --orange-d:#e25400;
   --orange-l:#fff1e6;
@@ -10,7 +12,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:"M PLUS 1p","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+body{font-family:var(--jp);color:var(--ink);background:var(--bg);line-height:1.7}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .inner{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -69,7 +71,7 @@ main{padding:40px 0 70px}
 .filter-wrap{background:#fff;padding:16px 20px;border-top:3px solid var(--ink);margin-bottom:10px}
 .filter-ttl{font-size:13px;font-weight:700;color:var(--gray);margin-bottom:8px}
 .label-filter{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--line);background:#fff;padding:4px 14px;border-radius:999px;font:700 13px "M PLUS 1p",sans-serif;cursor:pointer;transition:.15s}
+.chip{border:2px solid var(--line);background:#fff;padding:4px 14px;border-radius:999px;font:700 13px var(--jp);cursor:pointer;transition:.15s}
 .chip:hover{border-color:var(--orange);color:var(--orange)}
 .chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
 
@@ -112,7 +114,7 @@ main{padding:40px 0 70px}
 .amz-label{font-size:12px;color:var(--gray);font-weight:700;margin-top:4px}
 .amz-title{font-size:15px;line-height:1.5;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .amz-title a:hover{color:var(--orange)}
-.amz-date{font-size:13px;font-family:Oswald,"M PLUS 1p",sans-serif}
+.amz-date{font-size:13px;font-family:Oswald,var(--jp)}
 .amz-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed var(--line)}
 .amz-domain{font-size:11px;color:var(--gray)}
 .amz-logo{font-weight:800;color:var(--ink)}
@@ -233,7 +235,7 @@ span.news-title{font-weight:700;font-size:15px}
 .news-rsv:hover{background:var(--orange-d)}
 
 /* ---------- レーベル欄：1行目以降の折りたたみ（シンプルな開閉ボタン） ---------- */
-.label-toggle{display:block;margin:14px auto 0;padding:6px 18px;background:none;border:0;border-top:1px solid var(--line);width:100%;font:700 13px "M PLUS 1p",sans-serif;color:var(--orange-d);cursor:pointer;text-align:center}
+.label-toggle{display:block;margin:14px auto 0;padding:6px 18px;background:none;border:0;border-top:1px solid var(--line);width:100%;font:700 13px var(--jp);color:var(--orange-d);cursor:pointer;text-align:center}
 .label-toggle:hover{color:var(--orange);text-decoration:underline}
 .label-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .label-toggle[hidden]{display:none}
