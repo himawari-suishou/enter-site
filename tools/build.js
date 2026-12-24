@@ -3,6 +3,7 @@
    - 新刊速報・予約受付中・発売中・レーベル・情報ソースの一覧を index.html に書き込む
      （検索エンジンやSNSがJavaScriptなしでも中身を読めるようにするため）
    - <head> の説明文・SNS表示・構造化データを作る
+   - レーベル別ページ（label/）と作品別ページ（works/）を作る（中身は tools/pages.js）
    - robots.txt と（siteUrl があれば）sitemap.xml を作る
    data.js を更新したら毎回実行してください。 */
 const fs = require('fs');
@@ -24,7 +25,7 @@ const el = id => {
 const ctx = vm.createContext({ Catalog, console,
   document: { getElementById: el, body: el('body'), querySelectorAll() { return []; }, addEventListener() {} },
   window: { matchMedia() { return { addEventListener() {}, matches: false }; } }, setInterval() {}, setTimeout() {}, clearTimeout() {} });
-vm.runInContext(read('js/data.js') + '\n;globalThis.__BOOKS=BOOKS;globalThis.__UPDATED=SITE_UPDATED;\n' + read('js/main.js'), ctx);
+vm.runInContext(read('js/data.js') + '\n;globalThis.__BOOKS=BOOKS;globalThis.__UPDATED=SITE_UPDATED;globalThis.__TAG=AMAZON_TAG;\n' + read('js/main.js'), ctx);
 
 let html = read('index.html');
 const fill = (id, content) => {
@@ -80,13 +81,16 @@ const head = [
   `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`
 ].filter(Boolean).join('\n');
 html = html.replace(/<!--BUILD:head-->[\s\S]*?<!--\/BUILD:head-->/, `<!--BUILD:head-->\n${head}\n<!--/BUILD:head-->`);
+const pages = require('./pages.js')({ ROOT, base, cfg, books, updated: ctx.__UPDATED, amazonTag: ctx.__TAG, Catalog, today });
+fill('label-pages', pages.labelLinks);
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 
 // ---- robots.txt / sitemap.xml
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /tests/\nDisallow: /tools/\nDisallow: /素材/\n${base ? `\nSitemap: ${base}sitemap.xml\n` : ''}`);
 if (base) {
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${esc(base)}</loc><lastmod>${ctx.__UPDATED}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n</urlset>\n`);
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${esc(base)}</loc><lastmod>${ctx.__UPDATED}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n${pages.urls.map(([u, d]) => `  <url><loc>${esc(base + u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>\n`).join('')}</urlset>\n`);
 }
 console.log(`書き出し完了：新刊速報 ${el('count-news').textContent || '-'}件 / 予約受付中 ${el('count-reserve').textContent || '-'}件 / 発売中 ${el('count-onsale').textContent || '-'}件 / 構造化データ ${upcoming.length}冊` +
-  (base ? ` / サイトマップ作成` : ' / ※siteUrl未設定のため正規URL・サイトマップは未作成'));
+  ` / レーベル別 ${pages.labelCount}ページ / 作品別 ${pages.workCount}ページ${pages.retired ? ` / 掲載終了 ${pages.retired}ページ` : ''}` +
+  (base ? ` / サイトマップ ${pages.urls.length + 1}件` : ' / ※siteUrl未設定のため正規URL・サイトマップは未作成'));

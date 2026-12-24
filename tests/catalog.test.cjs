@@ -148,3 +148,37 @@ test('SEO：一覧がHTMLに書き出され、ページ情報と構造化デー�
   assert.equal(ld[0]['@type'], 'WebSite'); assert.equal(ld[1]['@type'], 'ItemList');
   assert.ok(fs.existsSync('robots.txt') && fs.existsSync('favicon.ico') && fs.existsSync('assets/ogp.jpg'));
 });
+
+test('シリーズ名と巻数をタイトルから取り出す', () => {
+  const s = require('../tools/series.js');
+  assert.deepEqual(s.parse('さようなら、家族の皆さま4～不要だと～'), { base: 'さようなら、家族の皆さま', vol: '4', part: '' });
+  assert.deepEqual(s.parse('ブラック・ブレット 新世界秩序03 〈上〉　炎'), { base: 'ブラック・ブレット 新世界秩序', vol: '3', part: '上' });
+  assert.equal(s.parse('茉莉花官吏伝 二十 復讐、是か非か').vol, '20');
+  assert.equal(s.parse('45歳のおっさん、異世界召喚に巻き込まれる 4').base, '45歳のおっさん、異世界召喚に巻き込まれる');
+  assert.equal(s.parse('愛する義兄と正体不明の5人のヒロイン').vol, '');
+});
+
+test('レーベル別・作品別ページ：全作品にページがあり、リンク切れ・重複・形式エラーがない', () => {
+  const path = require('node:path');
+  const base = JSON.parse(fs.readFileSync('site.config.json', 'utf8')).siteUrl;
+  const locs = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+  assert.equal(new Set(locs).size, locs.length);
+  const titles = new Set(); let all = '';
+  for (const loc of locs.slice(1)) {
+    const f = loc.slice(base.length) + 'index.html', html = fs.readFileSync(f, 'utf8');
+    all += html;
+    assert.ok(html.includes(`<link rel="canonical" href="${loc}">`), f);
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    assert.ok(!titles.has(title), 'タイトル重複: ' + title); titles.add(title);
+    JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.doesNotMatch(html, /ranobe-mori|ラノベの杜/);
+    for (const [, href] of html.matchAll(/(?:href|src)="(\.\.\/[^"#]*)/g)) {
+      const t = path.join(path.dirname(f), href);
+      assert.ok(fs.existsSync(href.endsWith('/') ? path.join(t, 'index.html') : t), f + ' → ' + href);
+    }
+  }
+  const esc = s => s.replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
+  for (const b of ctx.books) if (b.kind !== 'announcement') assert.ok(all.includes('<h3>' + esc(b.title) + '</h3>'), b.title);
+  const top = fs.readFileSync('index.html', 'utf8');
+  for (const [, href] of top.matchAll(/href="(label\/[^"]*)"/g)) assert.ok(fs.existsSync(href + 'index.html'), href);
+});
