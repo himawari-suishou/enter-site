@@ -303,3 +303,6 @@ span.news-title{font-weight:700;font-size:15px}
 /* ---------- 新刊速報：5レーベル目以降の折りたたみ ---------- */
 .news-list:not(.is-open) .nf-more{display:none}
 .news-toggle{background:#fff;border:2px solid var(--line);padding:12px 18px;font-size:14px}
+/* 開いている間は「閉じる」を画面の下に付いてこさせる（一覧の終わりまで来たら元の位置に収まる） */
+.news-toggle[aria-expanded="true"]{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;width:max-content;max-width:100%;padding:12px 26px;background:var(--orange-d);border:2px solid #fff;border-radius:999px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.news-toggle[aria-expanded="true"]:hover{color:#fff;background:var(--ink);text-decoration:none}

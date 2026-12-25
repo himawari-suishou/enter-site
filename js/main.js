@@ -97,7 +97,7 @@
     document.getElementById("news-list").classList.toggle("is-open", newsOpen);
     btn.hidden = newsMore === 0;
     btn.setAttribute("aria-expanded", String(newsOpen));
-    btn.textContent = newsOpen ? "▲ 閉じる" : `▼ 他のレーベルの新刊速報を表示（${newsMore}レーベル）`;
+    btn.textContent = newsOpen ? "▲ 新刊速報を閉じる" : `▼ 他のレーベルの新刊速報を表示（${newsMore}レーベル）`;
   }
 
   /* ---------- レーベルアイコン（押すとそのレーベルだけ表示・1行目以降は折りたたむ） ---------- */
@@ -253,9 +253,8 @@
   if (newsToggle) newsToggle.addEventListener("click", () => {
     newsOpen = !newsOpen;
     applyNewsFold();
-    // 閉じると一覧が短くなるので、新刊速報の先頭に戻す
-    const news = document.getElementById("news");
-    if (!newsOpen && news && news.scrollIntoView) news.scrollIntoView({ behavior: "instant", block: "start" });
+    // 閉じると一覧が短くなるので、折りたたみの始まり（開くボタンの位置）に戻す
+    if (!newsOpen && newsToggle.scrollIntoView) newsToggle.scrollIntoView({ behavior: "instant", block: "center" });
   });
   let foldTimer = null;
   // スマホではスクロールでアドレスバーが出入りするたびに resize が起きるので、横幅が変わったときだけ折りたたみを計算し直す
