@@ -51,7 +51,7 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   vm.runInContext(fs.readFileSync('js/data.js','utf8')+fs.readFileSync('js/main.js','utf8'),context);
   assert.equal(el('count-onsale').textContent,55);
   assert.equal(el('count-reserve').textContent,224);
-  assert.equal(el('count-news').textContent,163);
+  assert.equal(el('count-news').textContent,161);
   // 予約受付中は発売月ごとに区切る・点滅はしない
   // 月の並びは遅い月が先頭（2月→1月→12月→11月）
   assert.match(el('reserve-grid').innerHTML, /<b>2<\/b>月発売[\s\S]*<b>1<\/b>月発売[\s\S]*<b>12<\/b>月発売[\s\S]*<b>11<\/b>月発売/);
@@ -64,14 +64,24 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   assert.match(fs.readFileSync('index.html','utf8'), /id="label-toggle"[^>]*aria-controls="label-icons"/);
   assert.match(fs.readFileSync('js/main.js','utf8'), /function applyFold\(\)/);
   const order = [...icons.matchAll(/data-l="([^"]*)"/g)].map(x => x[1]).filter(Boolean);
-  assert.ok(order.indexOf('LEVINノベルス') < order.indexOf('DREノベルス'));
-  assert.ok(order.indexOf('一迅社文庫アイリス') < order.indexOf('アルファポリス'));
-  assert.match(icons, /label-icon is-new">\s*<button[^>]*data-l="一迅社文庫アイリス"/);
+  const latestOf = l => ctx.books.filter(b => b.label === l).map(b => b.added || '').sort().pop();
+  order.forEach((l, i) => { if (i) assert.ok(latestOf(order[i - 1]) >= latestOf(l), order[i - 1] + ' → ' + l); });
+  // 「NEW」の印は最新の4レーベルまで
+  assert.ok((icons.match(/class="li-new"/g) || []).length <= 4);
+  assert.equal((icons.match(/label-icon is-new/g) || []).length, (icons.match(/class="li-new"/g) || []).length);
+  // 新刊速報は先頭の4レーベルだけ表示し、残りはボタンで開閉する
+  const groupsOf = html => [...html.matchAll(/<li class="news-group( nf-more)?">[\s\S]*?class="label-tag">([^<]*)</g)];
+  const shown = new Set(groupsOf(el('news-list').innerHTML).filter(m => !m[1]).map(m => m[2]));
+  const folded = new Set(groupsOf(el('news-list').innerHTML).filter(m => m[1]).map(m => m[2]));
+  assert.equal(shown.size, 4); assert.ok(folded.size > 0); for (const l of folded) assert.ok(!shown.has(l), l);
+  assert.equal(el('news-toggle').hidden, false);
+  el('news-toggle').events.click(); assert.equal(el('news-toggle').attrs['aria-expanded'], 'true');
+  el('news-toggle').events.click(); assert.equal(el('news-toggle').attrs['aria-expanded'], 'false');
   assert.match(icons, /label-icon">\s*<button[^>]*data-l="DREノベルス"/);
   assert.match(el('label-notice').textContent, /レーベルに新着情報があります/);
   // アイコンを押すとそのレーベルだけ表示、もう一度押すと全件に戻る
   // 新刊速報には予約が始まった本も残し、「Amazon予約受付中」の印を付ける
-  assert.equal((el('news-list').innerHTML.match(/class="news-rsv"/g)||[]).length, 112);
+  assert.equal((el('news-list').innerHTML.match(/class="news-rsv"/g)||[]).length, 73);
   assert.match(el('news-list').innerHTML, /異世界公務員[\s\S]*?Amazon予約受付中/);
   // レーベルごとに最新の発売月だけ（電撃文庫は2月刊が出たので12月刊は新刊速報から外れる）
   assert.doesNotMatch(el('news-list').innerHTML, /凡人転生の努力無双７/);
@@ -92,7 +102,7 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   assert.match(el('label-notice').textContent,/「DREノベルス」だけを表示中/);
   assert.match(el('label-icons').innerHTML,/is-selected[^"]*">\s*<button[^>]*data-l="DREノベルス"/);
   press('DREノベルス');
-  assert.equal(el('count-news').textContent,163);
+  assert.equal(el('count-news').textContent,161);
   press('電撃文庫'); press('電撃文庫');
   assert.equal(el('count-onsale').textContent,55);
   el('menu-toggle').events.click();

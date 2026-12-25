@@ -147,12 +147,21 @@ ${body}
     const [cls, text] = { onsale: ['onsale', '発売中'], reserve: ['reserve', '予約受付中'], news: ['soon', '発売予定'] }[s];
     return `<span class="badge ${cls}" data-date="${esc(b.date)}" data-rsv="${rsv}">${text}</span>`;
   };
-  const row = (b, showLabel) => `
-        <li class="news-item">
-          <time datetime="${esc(b.date)}">${esc(dateText(b.date))}</time>
-          ${showLabel ? `<span class="label-tag">${esc(b.label)}</span>` : badge(b)}
+  const row = b => `
+            <li class="news-item">
+          ${badge(b)}
           <span class="news-main"><a class="news-title" href="${R}works/${workOf.get(b).id}/">${esc(b.title)}</a></span>${b.note ? `<p class="book-note">${esc(b.note)}</p>` : ''}
         </li>`;
+  // 同じ発売日の本は、発売日を見出しに1回だけ書いてまとめる（1つのレーベルの本だけを渡すこと）
+  const rows = list => {
+    const days = new Map();
+    list.forEach(b => { if (!days.has(b.date)) days.set(b.date, []); days.get(b.date).push(b); });
+    return [...days].map(([d, l]) => `
+        <li class="news-group"><div class="date-head"><time datetime="${esc(d)}">${esc(dateText(d))}</time>${l.length > 1 ? `<span class="dh-count">${l.length}冊</span>` : ''}</div>
+          <ul class="news-sub has-badge">${l.map(row).join('')}
+          </ul>
+        </li>`).join('');
+  };
   const bookLd = b => ({ '@type': 'Book', name: b.title, inLanguage: 'ja', genre: 'ライトノベル',
     ...(b.date.length === 10 ? { datePublished: b.date } : {}), ...(b.isbn ? { isbn: b.isbn } : {}) });
   const urls = [];
@@ -174,7 +183,7 @@ ${body}
     </section>
 ${ms.map(([k, l]) => `    <section class="sub-sec" id="m${k}">
       <h2 class="sub-h2">${esc(monthText(k))}の${esc(label)}新刊<span>${l.length}冊</span></h2>
-      <ul class="news-list">${l.map(b => row(b)).join('')}
+      <ul class="news-list">${rows(l)}
       </ul>
     </section>`).join('\n')}
 ${sources.length ? `    <p class="sub-src">情報ソース：${sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}</p>\n` : ''}    <section class="sub-sec">
@@ -223,7 +232,7 @@ ${b.note ? `        <p class="book-note">${esc(b.note)}</p>\n` : ''}${asin || of
     </section>
 ${same.length ? `    <section class="sub-sec">
       <h2 class="sub-h2">同じ月に出る${esc(top.label)}の新刊<span>${esc(monthText(top.date))}</span></h2>
-      <ul class="news-list">${same.slice(0, 12).map(b => row(b)).join('')}
+      <ul class="news-list">${rows(same.slice(0, 12))}
       </ul>
     </section>\n` : ''}    <p class="sub-more"><a href="${R}${lslug}">${esc(top.label)}の新刊をすべて見る</a></p>`;
     write(url + 'index.html', page({ url,

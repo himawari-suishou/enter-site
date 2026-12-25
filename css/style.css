@@ -280,3 +280,26 @@ span.news-title{font-weight:700;font-size:15px}
 .sub-more{margin-top:18px;font-weight:800}
 .sub-more a{color:var(--orange-d);text-decoration:underline}
 @media(max-width:820px){.sub-head{padding:18px 16px}.work-card{padding:16px}}
+
+/* ---------- 同じレーベル・同じ発売日のまとまり（発売日は見出しに1回だけ） ---------- */
+.date-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#fff;border-left:6px solid var(--orange);border-bottom:1px solid var(--line);padding:10px 14px}
+.date-head time{font-family:Oswald,var(--jp);font-size:17px;font-weight:700;color:var(--ink)}
+.dh-count{margin-left:auto;font-size:13px;font-weight:800;color:var(--orange-d)}
+.news-list{background:none}
+.news-group{background:#fff}
+.news-group + .news-group{margin-top:14px}
+.news-sub{list-style:none}
+.news-sub .news-item{display:block;padding:12px 20px}
+.news-sub .news-item:last-child{border-bottom:0}
+.news-sub.has-badge .news-item{display:grid;grid-template-columns:96px 1fr;gap:4px 12px}
+.news-sub .news-main{overflow-wrap:anywhere}
+#onsale-grid{display:block}
+.card-group + .card-group{margin-top:24px}
+.card-group .date-head{margin-bottom:12px}
+@media(max-width:820px){
+ .news-sub.has-badge .news-item{grid-template-columns:1fr}
+}
+
+/* ---------- 新刊速報：5レーベル目以降の折りたたみ ---------- */
+.news-list:not(.is-open) .nf-more{display:none}
+.news-toggle{background:#fff;border:2px solid var(--line);padding:12px 18px;font-size:14px}

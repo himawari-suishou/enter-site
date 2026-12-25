@@ -25,6 +25,27 @@
     return !src || /ranobe-mori\.net/.test(src.url || "") || /ラノベの(杜|森)/.test(src.name || "");
   }
 
+  /* ---------- 同じレーベル・同じ発売日の本をまとめる（発売日とレーベル名は見出しに1回だけ書く） ---------- */
+  function groupBooks(books) {
+    const map = new Map();
+    books.forEach(b => { const k = b.date + "|" + b.label; if (!map.has(k)) map.set(k, []); map.get(k).push(b); });
+    return [...map.values()];
+  }
+  function groupHead(list) {
+    const b = list[0];
+    return `<div class="date-head"><time datetime="${esc(b.date)}">${esc(dateText(b.date))}</time><span class="label-tag">${esc(b.label)}</span>${list.length > 1 ? `<span class="dh-count">${list.length}冊</span>` : ""}</div>`;
+  }
+  function newsGroup(list, folded) {
+    return `
+      <li class="news-group${folded ? " nf-more" : ""}">${groupHead(list)}
+        <ul class="news-sub">${list.map(newsItem).join("")}</ul>
+      </li>`;
+  }
+  function cardGroups(books, status) {
+    return groupBooks(books).map(list => `<div class="card-group">${groupHead(list)}
+        <div class="amz-grid">${list.map(b => amazonCard(b, status)).join("")}</div></div>`).join("");
+  }
+
   /* ---------- 新刊速報：タイトル（公式ページへのリンク） ---------- */
   function newsItem(b) {
     const asin = asinOf(b);
@@ -34,8 +55,6 @@
       : `<span class="news-title">${esc(b.title)}</span>`;
     return `
       <li class="news-item" data-label="${esc(b.label)}">
-        <time datetime="${esc(b.date)}">${esc(dateText(b.date))}</time>
-        <span class="label-tag">${esc(b.label)}</span>
         <span class="news-main">${title}${statusOf(b) === "reserve" && asin ? ` <a class="news-rsv" href="${esc(amazonUrl(asin))}" target="_blank" rel="${AMZ_REL}">Amazon予約受付中</a>` : ""}</span>${b.note ? `<p class="book-note">${esc(b.note)}</p>` : ""}
       </li>`;
   }
@@ -57,9 +76,7 @@
         </a>
         <div class="amz-body">
           ${badge}
-          <p class="amz-label">${esc(b.label)}</p>
           <h3 class="amz-title"><a href="${esc(url)}" target="_blank" rel="${rel}">${esc(b.title)}</a></h3>
-          <p class="amz-date">発売日：${esc(dateText(b.date))}</p>
           ${b.isbn ? `<p class="amz-date">ISBN：${esc(b.isbn)}</p>` : ""}
           ${b.note ? `<p class="book-note">${esc(b.note)}</p>` : ""}
           <div class="amz-foot">
@@ -68,6 +85,19 @@
           </div>
         </div>
       </article>`;
+  }
+
+  /* ---------- 新刊速報：先頭のレーベルだけ表示し、残りはボタンで開く ---------- */
+  const TOP_LABELS = 4;   // 新刊速報に最初から出すレーベル数。レーベル欄の「NEW」もこの数まで
+  let newsOpen = false;   // 折りたたんだ新刊速報を開いているか
+  let newsMore = 0;       // 折りたたんでいるレーベル数
+  function applyNewsFold() {
+    const btn = document.getElementById("news-toggle");
+    if (!btn) return;
+    document.getElementById("news-list").classList.toggle("is-open", newsOpen);
+    btn.hidden = newsMore === 0;
+    btn.setAttribute("aria-expanded", String(newsOpen));
+    btn.textContent = newsOpen ? "▲ 閉じる" : `▼ 他のレーベルの新刊速報を表示（${newsMore}レーベル）`;
   }
 
   /* ---------- レーベルアイコン（押すとそのレーベルだけ表示・1行目以降は折りたたむ） ---------- */
@@ -95,15 +125,19 @@
     const days = typeof NEW_DAYS === "number" ? NEW_DAYS : 10;
     const info = new Map();
     BOOKS.forEach(b => {
-      const x = info.get(b.label) || { count: 0, fresh: 0, latest: "" };
+      const x = info.get(b.label) || { count: 0, fresh: 0, latest: "", latestCount: 0 };
       x.count++;
-      if (b.added && b.added > x.latest) x.latest = b.added;  // そのレーベルで一番新しく情報を載せた日
+      if (b.added && b.added > x.latest) { x.latest = b.added; x.latestCount = 0; }  // そのレーベルで一番新しく情報を載せた日
+      if (b.added && b.added === x.latest) x.latestCount++;
       if (Catalog.isNew(b, today, days)) x.fresh++;
       info.set(b.label, x);
     });
-    // 新刊情報が発表された（載せた）日が新しいレーベルを先頭に。同じ日なら新着の多い順
+    // 新刊情報が発表された（載せた）日が新しいレーベルを先頭に。同じ日ならその日に載せた冊数の多い順（新刊速報と同じ決まり）
     const list = [...info.entries()].sort((a, b) =>
-      b[1].latest.localeCompare(a[1].latest) || b[1].fresh - a[1].fresh);
+      b[1].latest.localeCompare(a[1].latest) || b[1].latestCount - a[1].latestCount || a[0].localeCompare(b[0]));
+    // 「NEW」の印は、新着のあるレーベルのうち新しい順に TOP_LABELS まで
+    const marked = new Set(list.filter(([, x]) => x.fresh).slice(0, TOP_LABELS).map(([l]) => l));
+    list.forEach(([l, x]) => { if (!marked.has(l)) x.fresh = 0; });
     const freshCount = list.filter(([, x]) => x.fresh).length;
     document.getElementById("label-icons").innerHTML = list.map(([label, x]) => `
       <li class="label-icon${x.fresh ? " is-new" : ""}${label === selectedLabel ? " is-selected" : ""}">
@@ -115,7 +149,7 @@
         </button>
       </li>`).join("");
     applyFold();
-    const freshText = freshCount ? `${freshCount}レーベルに新着情報があります（${days}日以内に掲載・更新）` : "現在、新着情報のあるレーベルはありません";
+    const freshText = freshCount ? `最新の${freshCount}レーベルに新着情報があります（NEWの印）` : "現在、新着情報のあるレーベルはありません";
     document.getElementById("label-notice").textContent = selectedLabel
       ? `「${selectedLabel}」だけを表示中（${info.get(selectedLabel)?.count || 0}件）。同じアイコンをもう一度押すと、すべての表示に戻ります。`
       : freshText + "。アイコンを押すとそのレーベルだけ表示します。";
@@ -150,10 +184,24 @@
     groups.news.forEach(b => { const mo = b.date.slice(0, 7); if (!latestMonth[b.label] || mo > latestMonth[b.label]) latestMonth[b.label] = mo; });
     groups.news = groups.news.filter(b => b.date.slice(0, 7) === latestMonth[b.label]);
     const key = b => parseDate(b.date)?.d.getTime() || 0;
-    groups.news.sort((a,b) => key(a)-key(b));
+    // 新刊速報は、新刊情報を載せた日（added）が新しいレーベルほど上。同じ日なら新しく載せた冊数の多い順。同じレーベルの中は発売日順
+    const labelNews = {};
+    groups.news.forEach(b => {
+      const x = labelNews[b.label] || (labelNews[b.label] = { latest: "", count: 0 }), d = b.added || "";
+      if (d > x.latest) { x.latest = d; x.count = 0; }
+      if (d === x.latest) x.count++;
+    });
+    groups.news.sort((a, b) => {
+      const x = labelNews[a.label], y = labelNews[b.label];
+      return y.latest.localeCompare(x.latest) || y.count - x.count || a.label.localeCompare(b.label) || key(a) - key(b);
+    });
     groups.reserve.sort((a,b) => key(a)-key(b));
     groups.onsale.sort((a,b) => key(b)-key(a));
-    document.getElementById("news-list").innerHTML = groups.news.map(newsItem).join("") || '<li class="empty">該当する新刊速報はありません。</li>';
+    const newsLabels = [...new Set(groups.news.map(b => b.label))];
+    const topLabels = new Set(newsLabels.slice(0, TOP_LABELS));
+    newsMore = newsLabels.length - topLabels.size;
+    const newsHtml = groupBooks(groups.news).map(list => newsGroup(list, !topLabels.has(list[0].label))).join("");
+    document.getElementById("news-list").innerHTML = newsHtml || '<li class="empty">該当する新刊速報はありません。</li>';
     for (const status of ["reserve", "onsale"]) {
       const books = groups[status];
       const empty = '<p class="empty">該当する作品はありません。</p>';
@@ -163,16 +211,16 @@
         const months = new Map();
         books.forEach(b => { const k = b.date.slice(0, 7); if (!months.has(k)) months.set(k, []); months.get(k).push(b); });
         html = months.size < 2
-          ? (books.length ? '<div class="amz-grid">' + books.map(b => amazonCard(b, status)).join("") + "</div>" : "")
+          ? cardGroups(books, status)
           : [...months.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([k, list]) => {  // 発売月の新しい順（遅い月が先頭）
               const [y, mo] = k.split("-").map(Number);
               return `<section class="month-block" aria-label="${y}年${mo}月発売">
           <h3 class="month-sep"><span class="ms-month"><b>${mo}</b>月発売</span><span class="ms-year">${y}</span><span class="ms-count">${list.length}冊</span></h3>
-          <div class="amz-grid">${list.map(b => amazonCard(b, status)).join("")}</div>
+          ${cardGroups(list, status)}
         </section>`;
             }).join("");
       } else {
-        html = books.map(b => amazonCard(b, status)).join("");
+        html = cardGroups(books, status);
       }
       document.getElementById(status + "-grid").innerHTML = html || empty;
     }
@@ -180,6 +228,7 @@
       const el = document.getElementById("count-" + status);  // 件数表示は廃止。要素があるときだけ更新
       if (el) el.textContent = groups[status].length;
     }
+    applyNewsFold();
     renderLabels();
     renderSources(BOOKS.filter(b => !selectedLabel || b.label === selectedLabel));
   }
@@ -200,6 +249,14 @@
   render();
   const labelToggle = document.getElementById("label-toggle");
   if (labelToggle) labelToggle.addEventListener("click", () => { labelsOpen = !labelsOpen; applyFold(); });
+  const newsToggle = document.getElementById("news-toggle");
+  if (newsToggle) newsToggle.addEventListener("click", () => {
+    newsOpen = !newsOpen;
+    applyNewsFold();
+    // 閉じると一覧が短くなるので、新刊速報の先頭に戻す
+    const news = document.getElementById("news");
+    if (!newsOpen && news && news.scrollIntoView) news.scrollIntoView({ behavior: "instant", block: "start" });
+  });
   let foldTimer = null;
   // スマホではスクロールでアドレスバーが出入りするたびに resize が起きるので、横幅が変わったときだけ折りたたみを計算し直す
   let foldWidth = window.innerWidth;
