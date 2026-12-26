@@ -1178,4 +1178,15 @@ const BOOKS = [
     source: { name: "ミアNOVELS公式", url: "https://promo.kadokawa.co.jp/mianovels/teaser/" }, note: "公式は「タイトルは変更になる場合があります」" },
   { title: "私の使命は、お嬢様を王太子妃にすることですので！", added: "2026-12-26", label: "ミアNOVELS", date: "2027-03-12",
     source: { name: "ミアNOVELS公式", url: "https://promo.kadokawa.co.jp/mianovels/teaser/" }, note: "公式は「タイトルは変更になる場合があります」" },
+  /* ---------- 2026-12-26 HJ文庫2月刊を追加（たなさんの確認による。公式未掲載・ラノベの杜は非表示の出典／Amazon未確認） ---------- */
+  { title: "猿王伝 1　最弱の猿に転生したけど、進化して美女ハーレム作って好き勝手に生きる", added: "2026-12-26", label: "HJ文庫", date: "2027-02-01",
+    source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/12_031515.php" } },
+  { title: "深夜のコンビニバイト中に家出少女を餌付けしたら 1", added: "2026-12-26", label: "HJ文庫", date: "2027-02-01",
+    source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/12_031515.php" } },
+  { title: "Sランク冒険者の俺が、雑魚だらけの弱小Fランクパーティーに加入するわけないだろ!! いい加減にしろ!! 2", added: "2026-12-26", label: "HJ文庫", date: "2027-02-01",
+    source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/12_031515.php" } },
+  { title: "【やり直し】最強ダンジョン配信者！　突然１０年前の世界に戻ったので全てをやり直す！ 3", added: "2026-12-26", label: "HJ文庫", date: "2027-02-01",
+    source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/12_031515.php" } },
+  { title: "やがて黒幕へと至る最適解 5", added: "2026-12-26", label: "HJ文庫", date: "2027-02-01",
+    source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/12_031515.php" } },
 ];

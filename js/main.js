@@ -88,6 +88,8 @@
   }
 
   /* ---------- 新刊速報：先頭のレーベルだけ表示し、残りはボタンで開く ---------- */
+  // 創刊したレーベルは、書いた日まで新刊速報にまだ発売されていない全部の月を出す（その日を過ぎたら通常どおり最新の月だけ）
+  const LAUNCH_LABELS = { "ミアNOVELS": "2027-02-12" };
   const TOP_LABELS = 4;   // 新刊速報に最初から出すレーベル数。レーベル欄の「NEW」もこの数まで
   let newsOpen = false;   // 折りたたんだ新刊速報を開いているか
   let newsMore = 0;       // 折りたたんでいるレーベル数
@@ -182,7 +184,8 @@
     // ただしレーベルごとに、いちばん新しく発表された発売月の分だけ残す（次の月の速報が出たら前の月は外す）
     const latestMonth = {};
     groups.news.forEach(b => { const mo = b.date.slice(0, 7); if (!latestMonth[b.label] || mo > latestMonth[b.label]) latestMonth[b.label] = mo; });
-    groups.news = groups.news.filter(b => b.date.slice(0, 7) === latestMonth[b.label]);
+    const todayStr = Catalog.todayJst();
+    groups.news = groups.news.filter(b => b.date.slice(0, 7) === latestMonth[b.label] || (LAUNCH_LABELS[b.label] && todayStr <= LAUNCH_LABELS[b.label]));
     const key = b => parseDate(b.date)?.d.getTime() || 0;
     // 新刊速報は、新刊情報を載せた日（added）が新しいレーベルほど上。同じ日なら新しく載せた冊数の多い順。同じレーベルの中は発売日順
     const labelNews = {};
