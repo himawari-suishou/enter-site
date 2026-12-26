@@ -81,19 +81,19 @@
       <p id="label-notice" class="label-notice" aria-live="polite"><!--BUILD:label-notice-->最新の4レーベルに新着情報があります（NEWの印）。アイコンを押すとそのレーベルだけ表示します。<!--/BUILD:label-notice--></p>
       <ul id="label-icons" class="label-icons"><!--BUILD:label-icons-->
       <li class="label-icon is-new">
+        <button type="button" class="li-btn" data-l="ミアNOVELS" aria-pressed="false"
+                title="ミアNOVELS（10件・新着10件）">
+          <span class="li-mark">ミアNOVELS</span>
+          <span class="li-name">ミアNOVELS</span>
+          <span class="li-new">NEW 10</span>
+        </button>
+      </li>
+      <li class="label-icon is-new">
         <button type="button" class="li-btn" data-l="カドカワBOOKS" aria-pressed="false"
                 title="カドカワBOOKS（8件・新着8件）">
           <span class="li-mark">カドカワBOOK</span>
           <span class="li-name">カドカワBOOKS</span>
           <span class="li-new">NEW 8</span>
-        </button>
-      </li>
-      <li class="label-icon is-new">
-        <button type="button" class="li-btn" data-l="ミアNOVELS" aria-pressed="false"
-                title="ミアNOVELS（5件・新着4件）">
-          <span class="li-mark">ミアNOVELS</span>
-          <span class="li-name">ミアNOVELS</span>
-          <span class="li-new">NEW 4</span>
         </button>
       </li>
       <li class="label-icon is-new">
@@ -514,6 +514,18 @@
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609000406/" target="_blank" rel="noopener">デスマーチからはじまる異世界狂想曲 37</a></span>
       </li></ul>
       </li>
+      <li class="news-group"><div class="date-head"><time datetime="2027-03-12">2027年3月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">3冊</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="ミアNOVELS">
+        <span class="news-main"><a class="news-title" href="https://promo.kadokawa.co.jp/mianovels/teaser/" target="_blank" rel="noopener">逆行した悪女オリヴィエは商機を逃さない</a></span><p class="book-note">公式は「タイトルは変更になる場合があります」</p>
+      </li>
+      <li class="news-item" data-label="ミアNOVELS">
+        <span class="news-main"><a class="news-title" href="https://promo.kadokawa.co.jp/mianovels/teaser/" target="_blank" rel="noopener">最凶と恐れられた悪役ギルド長、ショタ化したらギルメンの激重感情が漏れはじめた</a></span><p class="book-note">公式は「タイトルは変更になる場合があります」</p>
+      </li>
+      <li class="news-item" data-label="ミアNOVELS">
+        <span class="news-main"><a class="news-title" href="https://promo.kadokawa.co.jp/mianovels/teaser/" target="_blank" rel="noopener">私の使命は、お嬢様を王太子妃にすることですので！</a></span><p class="book-note">公式は「タイトルは変更になる場合があります」</p>
+      </li></ul>
+      </li>
       <li class="news-group"><div class="date-head"><time datetime="2027-02-15">2027年2月15日</time><span class="label-tag">LEVINノベルス</span><span class="dh-count">6冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="LEVINノベルス">
@@ -556,7 +568,7 @@
         <span class="news-main"><a class="news-title" href="https://dash.shueisha.co.jp/release/future.php" target="_blank" rel="noopener">FLOWERPOTMAN 2　～ただ植物を愛でていただけの俺が、なぜか魔王と呼ばれています～</a></span>
       </li></ul>
       </li>
-      <li class="news-group"><div class="date-head"><time datetime="2027-02-01">2027年2月1日</time><span class="label-tag">HJ文庫</span></div>
+      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-02-01">2027年2月1日</time><span class="label-tag">HJ文庫</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="HJ文庫">
         <span class="news-main"><a class="news-title" href="https://firecross.jp/info/1781" target="_blank" rel="noopener">凶乱令嬢ニア・リストン 13　病弱令嬢に転生した神殺しの武人の華麗なる無双録</a></span>
@@ -1115,12 +1127,6 @@
         <ul class="news-sub">
       <li class="news-item" data-label="アース・スター">
         <span class="news-main"><span class="news-title">アース・スターノベル／アース・スター文庫 2027年1月刊ラインナップ</span></span>
-      </li></ul>
-      </li>
-      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-02">2027年2月 予定</time><span class="label-tag">ミアNOVELS</span></div>
-        <ul class="news-sub">
-      <li class="news-item" data-label="ミアNOVELS">
-        <span class="news-main"><span class="news-title">新レーベル「ミアNOVELS」創刊</span></span>
       </li></ul>
       </li><!--/BUILD:news-list--></ul>
       <button type="button" id="news-toggle" class="label-toggle news-toggle" aria-expanded="false" aria-controls="news-list">▼ 他のレーベルの新刊速報を表示</button>
@@ -5995,6 +6001,7 @@
         <li><a href="label/mf-books/">MFブックス<b>14</b></a></li>
         <li><a href="label/tsugikuru-books/">ツギクルブックス<b>10</b></a></li>
         <li><a href="label/regina-books/">レジーナブックス<b>10</b></a></li>
+        <li><a href="label/mia-novels/">ミアNOVELS<b>10</b></a></li>
         <li><a href="label/gc-novels/">GCノベルズ<b>9</b></a></li>
         <li><a href="label/ga-bunko/">GA文庫<b>8</b></a></li>
         <li><a href="label/label-45e07a18/">カドカワBOOKS<b>8</b></a></li>
@@ -6003,7 +6010,6 @@
         <li><a href="label/gcn-bunko/">GCN文庫<b>7</b></a></li>
         <li><a href="label/hj-novels/">HJノベルス<b>4</b></a></li>
         <li><a href="label/hero-bunko/">ヒーロー文庫<b>4</b></a></li>
-        <li><a href="label/mia-novels/">ミアNOVELS<b>4</b></a></li>
         <li><a href="label/dre-novels/">DREノベルス<b>3</b></a></li>
         <li><a href="label/gagaga-books-f/">ガガガブックスf<b>3</b></a></li>
         <li><a href="label/bslog-bunko/">ビーズログ文庫<b>3</b></a></li>
@@ -6041,7 +6047,7 @@
       <p class="sec-lead">掲載している新刊情報の出典です（表示中の作品の分）。</p>
       <ul id="source-list" class="source-list"><!--BUILD:source-list-->
       <li><a href="https://www.kadokawa.co.jp/" target="_blank" rel="noopener">KADOKAWA公式</a>
-        <span class="src-meta">148件／電撃文庫・電撃の新文芸・富士見ファンタジア文庫・MF文庫J・MFブックス・KADOKAWA単行本・角川スニーカー文庫・角川ビーンズ文庫・eb!ブックス・富士見ミステリー文庫・ドラゴンノベルス・ジュエルブックス・カドカワBOOKS・ミアNOVELS</span></li>
+        <span class="src-meta">151件／電撃文庫・電撃の新文芸・富士見ファンタジア文庫・MF文庫J・MFブックス・KADOKAWA単行本・角川スニーカー文庫・角川ビーンズ文庫・eb!ブックス・富士見ミステリー文庫・ドラゴンノベルス・ジュエルブックス・カドカワBOOKS・ミアNOVELS</span></li>
       <li><a href="https://www.tobooks.jp/" target="_blank" rel="noopener">TOブックス公式</a>
         <span class="src-meta">71件／LEVINノベルス・TOブックス・Celicaノベルス</span></li>
       <li><a href="https://over-lap.co.jp/" target="_blank" rel="noopener">オーバーラップ公式</a>
@@ -6070,6 +6076,8 @@
         <span class="src-meta">3件／DREノベルス</span></li>
       <li><a href="https://www.amazon.co.jp/" target="_blank" rel="noopener">Amazon</a>
         <span class="src-meta">3件／アース・スタールナ・マッグガーデン・ノベルズ</span></li>
+      <li><a href="https://promo.kadokawa.co.jp/" target="_blank" rel="noopener">ミアNOVELS公式</a>
+        <span class="src-meta">3件／ミアNOVELS</span></li>
       <li><a href="https://herobunko.com/" target="_blank" rel="noopener">ヒーロー文庫公式</a>
         <span class="src-meta">2件／ヒーロー文庫</span></li>
       <li><a href="https://pashbooks.jp/" target="_blank" rel="noopener">PASH!ブックス公式</a>

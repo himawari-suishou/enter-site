@@ -131,8 +131,6 @@ const BOOKS = [
     source: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, asin: "481564487X", reservationConfirmed: true, amazonChecked: "2026-11-20" },
   { title: "追放された最弱テイマー、能力『ブリーダー』に目覚め規格外の神獣たちと英雄になる", label: "ツギクルブックス", date: "2027-02-10",
     source: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, asin: "4815646945", reservationConfirmed: true, amazonChecked: "2026-11-20" },
-  { title: "新レーベル「ミアNOVELS」創刊", kind: "announcement", label: "ミアNOVELS", date: "2027-02",
-    source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/11_031340.php" } },
   { title: "新レーベル「eb!ブックス」創刊", kind: "announcement", label: "eb!ブックス", date: "2027-02",
     source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/11_031339.php" } },
 
@@ -1167,4 +1165,17 @@ const BOOKS = [
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000738/" }, isbn: "9784049723892" },
   { title: "コミュ強ギャル令嬢は異世界でも最強です", added: "2026-12-26", label: "ミアNOVELS", date: "2027-01-12",
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000716/" }, isbn: "9784049723885" },
+  /* ---------- 2026-12-26 ミアNOVELS公式特設サイトから追加（たなさんの依頼／Amazon未確認） ---------- */
+  { title: "自主退官を余儀なくされましたが、元凶の騎士隊長が過保護すぎるせいでした", added: "2026-12-26", label: "ミアNOVELS", date: "2027-02-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002141/" }, isbn: "9784049724080" },
+  { title: "追放された加護なし令嬢、嫁ぎ先の雪国で絶品あったかご飯を作ります", added: "2026-12-26", label: "ミアNOVELS", date: "2027-02-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322610001354/" }, isbn: "9784049724530" },
+  { title: "出涸らし聖女は年下騎士の十年愛に気づかない", added: "2026-12-26", label: "ミアNOVELS", date: "2027-02-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002153/" }, isbn: "9784049724134" },
+  { title: "逆行した悪女オリヴィエは商機を逃さない", added: "2026-12-26", label: "ミアNOVELS", date: "2027-03-12",
+    source: { name: "ミアNOVELS公式", url: "https://promo.kadokawa.co.jp/mianovels/teaser/" }, note: "公式は「タイトルは変更になる場合があります」" },
+  { title: "最凶と恐れられた悪役ギルド長、ショタ化したらギルメンの激重感情が漏れはじめた", added: "2026-12-26", label: "ミアNOVELS", date: "2027-03-12",
+    source: { name: "ミアNOVELS公式", url: "https://promo.kadokawa.co.jp/mianovels/teaser/" }, note: "公式は「タイトルは変更になる場合があります」" },
+  { title: "私の使命は、お嬢様を王太子妃にすることですので！", added: "2026-12-26", label: "ミアNOVELS", date: "2027-03-12",
+    source: { name: "ミアNOVELS公式", url: "https://promo.kadokawa.co.jp/mianovels/teaser/" }, note: "公式は「タイトルは変更になる場合があります」" },
 ];
