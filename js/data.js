@@ -28,7 +28,7 @@
    ・それ以外                           → 「新刊速報」 タイトル＋情報ソースのリンク
    ============================================================ */
 
-const SITE_UPDATED = "2026-12-25";
+const SITE_UPDATED = "2026-12-26";
 
 /* Amazonアソシエイトのトラッキングタグ（取得したら入れる。例："enter-22"） */
 const AMAZON_TAG = "";
@@ -1142,4 +1142,29 @@ const BOOKS = [
     source: { name: "レジーナブックス公式", url: "https://regina.alphapolis.co.jp/recently/tankou" }, note: "公式は「2027年01月29日頃出荷予定」" },
   { title: "お認めください、あなたは彼に選ばれなかったのです", added: "2026-12-24", label: "レジーナブックス", date: "2027-01-29",
     source: { name: "レジーナブックス公式", url: "https://regina.alphapolis.co.jp/recently/tankou" }, note: "公式は「2027年01月29日頃出荷予定」" },
+  /* ---------- 2026-12-26 8時 更新チェックで追加（KADOKAWA公式／Amazon未確認） ---------- */
+  { title: "魔法の鏡 ２ やられっぱなしの気弱令嬢が我慢をやめたとき、反撃を開始します。", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000718/" }, isbn: "9784045003738" },
+  { title: "異世界のんびりアウトドア旅 ～キャンプグッズがチート化したので、らくらく生きて行けそうです～", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000420/" }, isbn: "9784040767253" },
+  { title: "大天使幼女、異端の救世主になる。 ～わたしだけ魔物じゃなくて人間が経験値です～", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000418/" }, isbn: "9784040767246" },
+  { title: "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい Ex", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000416/" }, isbn: "9784040767239" },
+  { title: "剣と魔法と学歴社会 ９ ～前世はガリ勉だった俺が、今世は風任せで自由に生きたい～", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000414/" }, isbn: "9784040767222" },
+  { title: "鍛冶屋ではじめる異世界スローライフ 15", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000410/" }, isbn: "9784040767208" },
+  { title: "逃げる魔法使い ２ 寿命を削って魔法を使っていただけなのに、周囲の様子がますます変です", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000408/" }, isbn: "9784040767192" },
+  { title: "デスマーチからはじまる異世界狂想曲 37", added: "2026-12-26", label: "カドカワBOOKS", date: "2027-01-08",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000406/" }, isbn: "9784040767185" },
+  { title: "愛してくれない人を愛するのはやめました 捨てた婚約者が私を追いかけてきます。本物の愛を見つけたので迷惑です。", added: "2026-12-26", label: "ミアNOVELS", date: "2027-01-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002151/" }, isbn: "9784049724127" },
+  { title: "裏切られ令嬢ですがモフモフ神獣と農地改革するので恋愛してる暇はありません!?", added: "2026-12-26", label: "ミアNOVELS", date: "2027-01-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002139/" }, isbn: "9784049724073" },
+  { title: "公爵家の養女ですが、来世もパパの愛娘になりたいです", added: "2026-12-26", label: "ミアNOVELS", date: "2027-01-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000738/" }, isbn: "9784049723892" },
+  { title: "コミュ強ギャル令嬢は異世界でも最強です", added: "2026-12-26", label: "ミアNOVELS", date: "2027-01-12",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609000716/" }, isbn: "9784049723885" },
 ];

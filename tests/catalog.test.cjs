@@ -51,7 +51,7 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   vm.runInContext(fs.readFileSync('js/data.js','utf8')+fs.readFileSync('js/main.js','utf8'),context);
   assert.equal(el('count-onsale').textContent,55);
   assert.equal(el('count-reserve').textContent,224);
-  assert.equal(el('count-news').textContent,161);
+  assert.equal(el('count-news').textContent,169);
   // 予約受付中は発売月ごとに区切る・点滅はしない
   // 月の並びは遅い月が先頭（2月→1月→12月→11月）
   assert.match(el('reserve-grid').innerHTML, /<b>2<\/b>月発売[\s\S]*<b>1<\/b>月発売[\s\S]*<b>12<\/b>月発売[\s\S]*<b>11<\/b>月発売/);
@@ -102,7 +102,7 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   assert.match(el('label-notice').textContent,/「DREノベルス」だけを表示中/);
   assert.match(el('label-icons').innerHTML,/is-selected[^"]*">\s*<button[^>]*data-l="DREノベルス"/);
   press('DREノベルス');
-  assert.equal(el('count-news').textContent,161);
+  assert.equal(el('count-news').textContent,169);
   press('電撃文庫'); press('電撃文庫');
   assert.equal(el('count-onsale').textContent,55);
   el('menu-toggle').events.click();
