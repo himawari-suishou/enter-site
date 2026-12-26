@@ -120,6 +120,15 @@ test('index.htmlが必要なスクリプトと表示枠をすべて読み込む'
     assert.ok(html.includes('id="' + id + '"'), id + ' がありません');
 });
 
+test('新刊速報・予約受付中・発売中は切り替えボタンで表示する', () => {
+  const html = fs.readFileSync('index.html', 'utf8'), css = fs.readFileSync('css/style.css', 'utf8');
+  for (const id of ['news', 'reserve', 'onsale']) {
+    assert.match(html, new RegExp('data-tab-to="' + id + '" aria-controls="' + id + '"'));
+    assert.match(html, new RegExp('<section id="' + id + '" class="sec tab-panel"'));
+    assert.ok(css.includes('body[data-tab="' + id + '"] #' + id), id + ' を表示する指定がありません');
+  }
+});
+
 test('新着判定は掲載日から指定日数の間だけ', () => {
   const b = { added: '2026-11-20' };
   assert.equal(c.isNew(b, '2026-11-20', 7), true);

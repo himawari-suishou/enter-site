@@ -483,7 +483,16 @@
       <button type="button" id="label-toggle" class="label-toggle" aria-controls="label-icons" aria-expanded="false" hidden>▼ 他のレーベルを表示</button>
     </section>
 
-    <section id="news" class="sec">
+    <div class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="表示する一覧の切り替え">
+      <button type="button" class="tab" id="tab-news" role="tab" data-tab-to="news" aria-controls="news" aria-selected="true"><span class="en">NEWS</span><span class="ja">新刊速報</span></button>
+      <button type="button" class="tab" id="tab-reserve" role="tab" data-tab-to="reserve" aria-controls="reserve" aria-selected="false" tabindex="-1"><span class="en">RESERVE</span><span class="ja">予約受付中</span></button>
+      <button type="button" class="tab" id="tab-onsale" role="tab" data-tab-to="onsale" aria-controls="onsale" aria-selected="false" tabindex="-1"><span class="en">ON SALE</span><span class="ja">発売中</span></button>
+    </div>
+    <script>/* 一覧が全部見えてから切り替わる「ちらつき」を防ぐため、先に表示する一覧を決める */
+    document.body.setAttribute("data-tab", (/^#(news|reserve|onsale)$/.exec(location.hash) || [, "news"])[1]);</script>
+
+    <section id="news" class="sec tab-panel" role="tabpanel" aria-labelledby="tab-news">
       <h2 class="sec-ttl"><span class="en">NEWS</span><span class="ja">新刊速報</span></h2>
       <ul id="news-list" class="news-list"><!--BUILD:news-list-->
       <li class="news-group"><div class="date-head"><time datetime="2027-01-12">2027年1月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">4冊</span></div>
@@ -1173,7 +1182,7 @@
       <button type="button" id="news-toggle" class="label-toggle news-toggle" aria-expanded="false" aria-controls="news-list">▼ 他のレーベルの新刊速報を表示</button>
     </section>
 
-    <section id="reserve" class="sec">
+    <section id="reserve" class="sec tab-panel" role="tabpanel" aria-labelledby="tab-reserve">
       <h2 class="sec-ttl"><span class="en">RESERVE</span><span class="ja">予約受付中</span></h2>
       <p class="sec-lead">Amazonで予約が始まった作品です。発売月ごとに分けて並べています。</p>
       <div id="reserve-grid" class="month-groups"><!--BUILD:reserve-grid--><section class="month-block" aria-label="2027年2月発売">
@@ -2960,7 +2969,7 @@
         </section><!--/BUILD:reserve-grid--></div>
     </section>
 
-    <section id="onsale" class="sec">
+    <section id="onsale" class="sec tab-panel" role="tabpanel" aria-labelledby="tab-onsale">
       <h2 class="sec-ttl"><span class="en">ON SALE</span><span class="ja">発売中</span></h2>
       <p class="sec-lead">発売された新刊です。</p>
       <div id="onsale-grid" class="amz-grid"><!--BUILD:onsale-grid--><div class="card-group"><div class="date-head"><time datetime="2026-12-25">2026年12月25日</time><span class="label-tag">MF文庫J</span><span class="dh-count">9冊</span></div>
@@ -6020,6 +6029,7 @@
         </div>
       </article></div></div><!--/BUILD:onsale-grid--></div>
     </section>
+    </div>
 
     <section id="label-pages" class="sec sources">
       <h2 class="sec-ttl"><span class="en">LABELS</span><span class="ja">レーベル別の新刊一覧</span></h2>

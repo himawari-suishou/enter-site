@@ -173,6 +173,30 @@
         <span class="src-meta">${x.count}件／${esc([...x.labels].join("・"))}</span></li>`).join("")
       || '<li class="empty">表示中の作品に掲載できる情報ソースはありません。</li>';
   }
+  /* ---------- 新刊速報・予約受付中・発売中の切り替えボタン ---------- */
+  const TABS = ["news", "reserve", "onsale"];
+  let currentTab = "news";
+  let tabCounts = {};     // それぞれの一覧に今出ている冊数
+  function showTab(name) {
+    if (!TABS.includes(name)) return;
+    currentTab = name;
+    document.body.setAttribute("data-tab", name);
+    document.querySelectorAll(".tab").forEach(t => {
+      const on = t.dataset.tabTo === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+  }
+  function scrollToTab(smooth) {
+    const panel = document.getElementById(currentTab);
+    if (!panel || !panel.scrollIntoView) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "instant", block: "start" });
+  }
+  function hashTab() {
+    const name = window.location ? window.location.hash.slice(1) : "";
+    return TABS.includes(name) ? name : "";
+  }
   function render() {
     const groups = { news: [], reserve: [], onsale: [] };
     BOOKS.filter(b => !selectedLabel || b.label === selectedLabel).forEach(b => {
@@ -230,6 +254,7 @@
     for (const status of Object.keys(groups)) {
       const el = document.getElementById("count-" + status);  // 件数表示は廃止。要素があるときだけ更新
       if (el) el.textContent = groups[status].length;
+      tabCounts[status] = groups[status].length;
     }
     applyNewsFold();
     renderLabels();
@@ -241,15 +266,41 @@
     const l = btn.dataset.l;
     selectedLabel = (l && l !== selectedLabel) ? l : "";
     render();
-    // 押したら新刊速報の欄まで移動
-    const news = document.getElementById("news");
-    if (news && news.scrollIntoView) {
-      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      news.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    }
+    // 選んだレーベルの本が今の一覧に1冊もないときは、本のある一覧に切り替える
+    if (selectedLabel && !tabCounts[currentTab]) showTab(TABS.find(t => tabCounts[t]) || currentTab);
+    // 押したら一覧の先頭まで移動
+    scrollToTab(true);
   });
   document.getElementById("updated").textContent = SITE_UPDATED.replace(/-/g, ".");
   render();
+  showTab(hashTab() || "news");
+  const tabButtons = [...document.querySelectorAll(".tab")];
+  function pickTab(name) {
+    showTab(name);
+    // アドレスにも残す（再読み込みしても同じ一覧を開くため）
+    if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + name);
+    // 一覧の途中まで読み進めていたときだけ、切り替えた一覧の先頭に戻す
+    const wrap = document.querySelector(".tabs-wrap");
+    const bar = document.querySelector(".tabs");
+    if (wrap && bar && bar.getBoundingClientRect().top > wrap.getBoundingClientRect().top + 1) scrollToTab(false);
+  }
+  tabButtons.forEach((btn, i) => {
+    btn.addEventListener("click", () => pickTab(btn.dataset.tabTo));
+    btn.addEventListener("keydown", e => {
+      const n = tabButtons.length;
+      const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pickTab(tabButtons[to].dataset.tabTo);
+      tabButtons[to].focus({ preventScroll: true });
+    });
+  });
+  // 上のメニューなど「#reserve」のようなリンクを押したときも一覧を切り替える（移動はブラウザに任せる）
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => showTab(a.getAttribute("href").slice(1))));
+  window.addEventListener && window.addEventListener("hashchange", () => {
+    const name = hashTab();
+    if (name && name !== currentTab) { showTab(name); scrollToTab(false); }
+  });
   const labelToggle = document.getElementById("label-toggle");
   if (labelToggle) labelToggle.addEventListener("click", () => { labelsOpen = !labelsOpen; applyFold(); });
   const newsToggle = document.getElementById("news-toggle");
