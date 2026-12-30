@@ -28,7 +28,7 @@
    ・それ以外                           → 「新刊速報」 タイトル＋情報ソースのリンク
    ============================================================ */
 
-const SITE_UPDATED = "2026-12-27";
+const SITE_UPDATED = "2026-12-30";
 
 /* Amazonアソシエイトのトラッキングタグ（取得したら入れる。例："enter-22"） */
 const AMAZON_TAG = "";
@@ -113,6 +113,12 @@ const BOOKS = [
     source: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, asin: "4815644616", reservationConfirmed: true, amazonChecked: "2026-11-20" },
   { title: "さよならの先で、君とまた出会えたら", label: "SB文庫", date: "2027-01-28",
     source: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, asin: "481564165X", reservationConfirmed: true, amazonChecked: "2026-11-20" },
+  { title: "僕のはさんだしおりが、君の明日になりますように", added: "2026-12-30", label: "SB文庫", date: "2027-02-24",
+    source: { name: "SBクリエイティブ公式", url: "https://www.sbcr.jp/product/4815642419/" }, isbn: "9784815642419" },
+  { title: "探偵簒奪2（仮）", added: "2026-12-30", label: "SB文庫", date: "2027-02-24",
+    source: { name: "SBクリエイティブ公式", url: "https://www.sbcr.jp/product/4815648336/" }, isbn: "9784815648336" },
+  { title: "秋の桜には近づかないでください", added: "2026-12-30", label: "SB文庫", date: "2027-02-24",
+    source: { name: "SBクリエイティブ公式", url: "https://www.sbcr.jp/product/4815650797/" }, isbn: "9784815650797" },
   { title: "アース・スターノベル／アース・スター文庫 2027年1月刊ラインナップ", kind: "announcement", label: "アース・スター", date: "2027-01",
     source: { name: "ラノベの杜", url: "https://ranobe-mori.net/news/2026/11_031353.php" } },
 
@@ -1061,6 +1067,9 @@ const BOOKS = [
     source: { name: "ヒーロー文庫公式", url: "https://herobunko.com/news/18794/" }, isbn: "9784074654666", reservationConfirmed: true, amazonChecked: "2026-12-27" },
   { title: "バーチャル美少年ダンジョンチューバー 1", added: "2026-12-16", label: "ヒーロー文庫", date: "2026-12-28",
     source: { name: "ヒーロー文庫公式", url: "https://herobunko.com/news/18780/" }, isbn: "9784074653904", reservationConfirmed: true, amazonChecked: "2026-12-27" },
+  /* ---------- 2026-12-30 8時 更新チェックで追加（レジーナブックス公式／Amazon未確認） ---------- */
+  { title: "今はもう、別の人の妻なので", added: "2026-12-30", label: "レジーナブックス", date: "2027-01-29",
+    source: { name: "レジーナブックス公式", url: "https://regina.alphapolis.co.jp/recently/tankou" }, note: "公式は「2027年01月29日頃出荷予定」" },
   /* ---------- 2026-12-25 18時 更新チェックで追加（各公式／Amazon未確認） ---------- */
   { title: "『無能』と呼ばれましたが秘密を隠して辺境伯に嫁ぎます", added: "2026-12-25", label: "レジーナブックス", date: "2027-01-29",
     source: { name: "レジーナブックス公式", url: "https://regina.alphapolis.co.jp/recently/tankou" }, note: "公式は「2027年01月29日頃出荷予定」" },
