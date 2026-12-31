@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://enter-site.jp/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://enter-site.jp/</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://enter-site.jp/label/dengeki-bunko/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://enter-site.jp/label/overlap-bunko/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://enter-site.jp/label/ga-novel/</loc><lastmod>2026-11-20</lastmod></url>
@@ -34,6 +34,7 @@
   <url><loc>https://enter-site.jp/label/dre-novels/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://enter-site.jp/label/hj-novels/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://enter-site.jp/label/iris-neo/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://enter-site.jp/label/earthstar-luna/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://enter-site.jp/label/sb-bunko/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://enter-site.jp/label/beans-bunko/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://enter-site.jp/label/iris-bunko/</loc><lastmod>2026-11-20</lastmod></url>
@@ -42,7 +43,7 @@
   <url><loc>https://enter-site.jp/label/gagaga-books-f/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://enter-site.jp/label/earthstar-bunko/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://enter-site.jp/label/dragon-novels/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://enter-site.jp/label/earthstar-luna/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://enter-site.jp/label/earthstar/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://enter-site.jp/label/jewel-books/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://enter-site.jp/label/gagaga-books/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://enter-site.jp/label/kadokawa/</loc><lastmod>2026-11-20</lastmod></url>
@@ -447,6 +448,12 @@
   <url><loc>https://enter-site.jp/works/0392/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://enter-site.jp/works/0393/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://enter-site.jp/works/0595/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://enter-site.jp/works/0599/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://enter-site.jp/works/0600/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://enter-site.jp/works/0601/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://enter-site.jp/works/0602/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://enter-site.jp/works/0603/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://enter-site.jp/works/0604/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://enter-site.jp/works/0420/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://enter-site.jp/works/0421/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://enter-site.jp/works/0422/</loc><lastmod>2026-12-25</lastmod></url>

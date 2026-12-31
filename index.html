@@ -67,7 +67,7 @@
 
 <div class="ticker">
   <div class="ticker-in">
-    <span>UPDATE <b id="updated"><!--BUILD:updated-->2026.12.30<!--/BUILD:updated--></b></span>
+    <span>UPDATE <b id="updated"><!--BUILD:updated-->2026.12.31<!--/BUILD:updated--></b></span>
     <span>新刊速報・予約開始・発売情報を随時更新中！</span>
     <span>情報ソースは各出版社・レーベルの公式ページです（ページ下部にまとめて掲載）</span>
   </div>
@@ -80,6 +80,22 @@
       <h2 id="labels-ttl" class="labels-ttl"><span class="en">LABELS</span><span class="ja">レーベル</span></h2>
       <p id="label-notice" class="label-notice" aria-live="polite"><!--BUILD:label-notice-->最新の4レーベルに新着情報があります（NEWの印）。アイコンを押すとそのレーベルだけ表示します。<!--/BUILD:label-notice--></p>
       <ul id="label-icons" class="label-icons"><!--BUILD:label-icons-->
+      <li class="label-icon is-new">
+        <button type="button" class="li-btn" data-l="アース・スター" aria-pressed="false"
+                title="アース・スター（4件・新着3件）">
+          <span class="li-mark">アース スター</span>
+          <span class="li-name">アース・スター</span>
+          <span class="li-new">NEW 3</span>
+        </button>
+      </li>
+      <li class="label-icon is-new">
+        <button type="button" class="li-btn" data-l="アース・スタールナ" aria-pressed="false"
+                title="アース・スタールナ（6件・新着3件）">
+          <span class="li-mark">アース・スタール</span>
+          <span class="li-name">アース・スタールナ</span>
+          <span class="li-new">NEW 3</span>
+        </button>
+      </li>
       <li class="label-icon is-new">
         <button type="button" class="li-btn" data-l="SB文庫" aria-pressed="false"
                 title="SB文庫（5件・新着3件）">
@@ -96,20 +112,20 @@
           <span class="li-new">NEW 4</span>
         </button>
       </li>
-      <li class="label-icon is-new">
+      <li class="label-icon">
         <button type="button" class="li-btn" data-l="ミアNOVELS" aria-pressed="false"
-                title="ミアNOVELS（10件・新着10件）">
+                title="ミアNOVELS（10件）">
           <span class="li-mark">ミアNOVELS</span>
           <span class="li-name">ミアNOVELS</span>
-          <span class="li-new">NEW 10</span>
+          
         </button>
       </li>
-      <li class="label-icon is-new">
+      <li class="label-icon">
         <button type="button" class="li-btn" data-l="カドカワBOOKS" aria-pressed="false"
-                title="カドカワBOOKS（23件・新着8件）">
+                title="カドカワBOOKS（23件）">
           <span class="li-mark">カドカワBOOK</span>
           <span class="li-name">カドカワBOOKS</span>
-          <span class="li-new">NEW 8</span>
+          
         </button>
       </li>
       <li class="label-icon">
@@ -253,14 +269,6 @@
                 title="電撃文庫（43件）">
           <span class="li-mark">電撃</span>
           <span class="li-name">電撃文庫</span>
-          
-        </button>
-      </li>
-      <li class="label-icon">
-        <button type="button" class="li-btn" data-l="アース・スタールナ" aria-pressed="false"
-                title="アース・スタールナ（3件）">
-          <span class="li-mark">アース・スタール</span>
-          <span class="li-name">アース・スタールナ</span>
           
         </button>
       </li>
@@ -471,14 +479,6 @@
           <span class="li-name">SQEXノベル</span>
           
         </button>
-      </li>
-      <li class="label-icon">
-        <button type="button" class="li-btn" data-l="アース・スター" aria-pressed="false"
-                title="アース・スター（1件）">
-          <span class="li-mark">アース スター</span>
-          <span class="li-name">アース・スター</span>
-          
-        </button>
       </li><!--/BUILD:label-icons--></ul>
       <button type="button" id="label-toggle" class="label-toggle" aria-controls="label-icons" aria-expanded="false" hidden>▼ 他のレーベルを表示</button>
     </section>
@@ -495,6 +495,48 @@
     <section id="news" class="sec tab-panel" role="tabpanel" aria-labelledby="tab-news">
       <h2 class="sec-ttl"><span class="en">NEWS</span><span class="ja">新刊速報</span></h2>
       <ul id="news-list" class="news-list"><!--BUILD:news-list-->
+      <li class="news-group"><div class="date-head"><time datetime="2027-01">2027年1月 予定</time><span class="label-tag">アース・スター</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="アース・スター">
+        <span class="news-main"><span class="news-title">アース・スターノベル／アース・スター文庫 2027年1月刊ラインナップ</span></span>
+      </li></ul>
+      </li>
+      <li class="news-group"><div class="date-head"><time datetime="2027-02-17">2027年2月17日</time><span class="label-tag">アース・スター</span><span class="dh-count">3冊</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="アース・スター">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024790" target="_blank" rel="noopener">使えないと追い出された生活魔法使い、無限の魔力で生活無双 4</a></span>
+      </li>
+      <li class="news-item" data-label="アース・スター">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024804" target="_blank" rel="noopener">間違えて運に極振りしちゃったけど召喚士なら何とかなりますか? ～召喚で出てくる魔物がチートな異常個体ばかりなんですけど！～ 1</a></span>
+      </li>
+      <li class="news-item" data-label="アース・スター">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024812" target="_blank" rel="noopener">二度目はタの付く自由業 ～逆行した社畜は、チートな装備&amp;知識持ち越しで万能のアウトローになる～ 5</a></span>
+      </li></ul>
+      </li>
+      <li class="news-group"><div class="date-head"><time datetime="2027-02-01">2027年2月1日</time><span class="label-tag">アース・スタールナ</span><span class="dh-count">3冊</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="アース・スタールナ">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024693" target="_blank" rel="noopener">元貴族の四兄弟はくじけない！　～追い出されちゃったけど、おっきいもふもふと一緒に家族を守るのだ！～ 7</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4803024693" target="_blank" rel="noopener">Amazon予約受付中</a></span>
+      </li>
+      <li class="news-item" data-label="アース・スタールナ">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024707" target="_blank" rel="noopener">雑務王女として国を回していたら追放されたので、通商連邦で本気出します (仮)</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4803024707" target="_blank" rel="noopener">Amazon予約受付中</a></span>
+      </li>
+      <li class="news-item" data-label="アース・スタールナ">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024715" target="_blank" rel="noopener">虐げられた精霊の愛し子は、隣国で魔石屋を開く事にしました 2</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4803024715" target="_blank" rel="noopener">Amazon予約受付中</a></span>
+      </li></ul>
+      </li>
+      <li class="news-group"><div class="date-head"><time datetime="2027-03-01">2027年3月1日</time><span class="label-tag">アース・スタールナ</span><span class="dh-count">3冊</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="アース・スタールナ">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024855" target="_blank" rel="noopener">明日もいい日でありますように。 ～異世界で新しい家族ができました～ 6</a></span>
+      </li>
+      <li class="news-item" data-label="アース・スタールナ">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024863" target="_blank" rel="noopener">チート能力断って、運だけもらったはずなんですが 2</a></span>
+      </li>
+      <li class="news-item" data-label="アース・スタールナ">
+        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024871" target="_blank" rel="noopener">花咲姫のしあわせ ～花を咲かせるだけの無能と呼ばれ祖国に棄てられましたが、隣国の荒れ地を豊かにします!～ 1</a></span>
+      </li></ul>
+      </li>
       <li class="news-group"><div class="date-head"><time datetime="2027-01-28">2027年1月28日</time><span class="label-tag">SB文庫</span><span class="dh-count">2冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="SB文庫">
@@ -531,7 +573,7 @@
         <span class="news-main"><a class="news-title" href="https://regina.alphapolis.co.jp/recently/tankou" target="_blank" rel="noopener">お認めください、あなたは彼に選ばれなかったのです</a></span><p class="book-note">公式は「2027年01月29日頃出荷予定」</p>
       </li></ul>
       </li>
-      <li class="news-group"><div class="date-head"><time datetime="2027-01-12">2027年1月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">4冊</span></div>
+      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01-12">2027年1月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">4冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="ミアNOVELS">
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609002151/" target="_blank" rel="noopener">愛してくれない人を愛するのはやめました 捨てた婚約者が私を追いかけてきます。本物の愛を見つけたので迷惑です。</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/404972412X" target="_blank" rel="noopener">Amazon予約受付中</a></span>
@@ -546,7 +588,7 @@
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609000716/" target="_blank" rel="noopener">コミュ強ギャル令嬢は異世界でも最強です</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049723883" target="_blank" rel="noopener">Amazon予約受付中</a></span>
       </li></ul>
       </li>
-      <li class="news-group"><div class="date-head"><time datetime="2027-02-12">2027年2月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">3冊</span></div>
+      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-02-12">2027年2月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">3冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="ミアNOVELS">
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609002141/" target="_blank" rel="noopener">自主退官を余儀なくされましたが、元凶の騎士隊長が過保護すぎるせいでした</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049724081" target="_blank" rel="noopener">Amazon予約受付中</a></span>
@@ -558,7 +600,7 @@
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609002153/" target="_blank" rel="noopener">出涸らし聖女は年下騎士の十年愛に気づかない</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049724138" target="_blank" rel="noopener">Amazon予約受付中</a></span>
       </li></ul>
       </li>
-      <li class="news-group"><div class="date-head"><time datetime="2027-03-12">2027年3月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">3冊</span></div>
+      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-03-12">2027年3月12日</time><span class="label-tag">ミアNOVELS</span><span class="dh-count">3冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="ミアNOVELS">
         <span class="news-main"><a class="news-title" href="https://promo.kadokawa.co.jp/mianovels/teaser/" target="_blank" rel="noopener">逆行した悪女オリヴィエは商機を逃さない</a></span><p class="book-note">公式は「タイトルは変更になる場合があります」</p>
@@ -570,7 +612,7 @@
         <span class="news-main"><a class="news-title" href="https://promo.kadokawa.co.jp/mianovels/teaser/" target="_blank" rel="noopener">私の使命は、お嬢様を王太子妃にすることですので！</a></span><p class="book-note">公式は「タイトルは変更になる場合があります」</p>
       </li></ul>
       </li>
-      <li class="news-group"><div class="date-head"><time datetime="2027-01-08">2027年1月8日</time><span class="label-tag">カドカワBOOKS</span><span class="dh-count">8冊</span></div>
+      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01-08">2027年1月8日</time><span class="label-tag">カドカワBOOKS</span><span class="dh-count">8冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="カドカワBOOKS">
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609000718/" target="_blank" rel="noopener">魔法の鏡 ２ やられっぱなしの気弱令嬢が我慢をやめたとき、反撃を開始します。</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4045003738" target="_blank" rel="noopener">Amazon予約受付中</a></span>
@@ -1197,18 +1239,6 @@
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/calendar/?label=330" target="_blank" rel="noopener">わたしたちが魔女を棄てるまで</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049168863" target="_blank" rel="noopener">Amazon予約受付中</a></span>
       </li></ul>
       </li>
-      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-02-01">2027年2月1日</time><span class="label-tag">アース・スタールナ</span><span class="dh-count">3冊</span></div>
-        <ul class="news-sub">
-      <li class="news-item" data-label="アース・スタールナ">
-        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024693" target="_blank" rel="noopener">元貴族の四兄弟はくじけない！　～追い出されちゃったけど、おっきいもふもふと一緒に家族を守るのだ！～ 7</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4803024693" target="_blank" rel="noopener">Amazon予約受付中</a></span>
-      </li>
-      <li class="news-item" data-label="アース・スタールナ">
-        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024707" target="_blank" rel="noopener">雑務王女として国を回していたら追放されたので、通商連邦で本気出します (仮)</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4803024707" target="_blank" rel="noopener">Amazon予約受付中</a></span>
-      </li>
-      <li class="news-item" data-label="アース・スタールナ">
-        <span class="news-main"><a class="news-title" href="https://www.amazon.co.jp/dp/4803024715" target="_blank" rel="noopener">虐げられた精霊の愛し子は、隣国で魔石屋を開く事にしました 2</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4803024715" target="_blank" rel="noopener">Amazon予約受付中</a></span>
-      </li></ul>
-      </li>
       <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01-25">2027年1月25日</time><span class="label-tag">ジュエルブックス</span><span class="dh-count">2冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="ジュエルブックス">
@@ -1567,12 +1597,6 @@
       </li>
       <li class="news-item" data-label="SQEXノベル">
         <span class="news-main"><a class="news-title" href="https://magazine.jp.square-enix.com/sqexnovel/novel/2027.html#m01-03" target="_blank" rel="noopener">逃がした魚は大きかったが釣りあげた魚が大きすぎた件 ８(完)</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4301010041" target="_blank" rel="noopener">Amazon予約受付中</a></span>
-      </li></ul>
-      </li>
-      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01">2027年1月 予定</time><span class="label-tag">アース・スター</span></div>
-        <ul class="news-sub">
-      <li class="news-item" data-label="アース・スター">
-        <span class="news-main"><span class="news-title">アース・スターノベル／アース・スター文庫 2027年1月刊ラインナップ</span></span>
       </li></ul>
       </li><!--/BUILD:news-list--></ul>
       <button type="button" id="news-toggle" class="label-toggle news-toggle" aria-expanded="false" aria-controls="news-list">▼ 他のレーベルの新刊速報を表示</button>
@@ -9953,6 +9977,7 @@
         <li><a href="label/dre-novels/">DREノベルス<b>6</b></a></li>
         <li><a href="label/hj-novels/">HJノベルス<b>6</b></a></li>
         <li><a href="label/iris-neo/">アイリスNEO<b>6</b></a></li>
+        <li><a href="label/earthstar-luna/">アース・スタールナ<b>6</b></a></li>
         <li><a href="label/sb-bunko/">SB文庫<b>5</b></a></li>
         <li><a href="label/beans-bunko/">角川ビーンズ文庫<b>5</b></a></li>
         <li><a href="label/iris-bunko/">一迅社文庫アイリス<b>5</b></a></li>
@@ -9961,7 +9986,7 @@
         <li><a href="label/gagaga-books-f/">ガガガブックスf<b>3</b></a></li>
         <li><a href="label/earthstar-bunko/">アース・スター文庫<b>3</b></a></li>
         <li><a href="label/dragon-novels/">ドラゴンノベルス<b>3</b></a></li>
-        <li><a href="label/earthstar-luna/">アース・スタールナ<b>3</b></a></li>
+        <li><a href="label/earthstar/">アース・スター<b>3</b></a></li>
         <li><a href="label/jewel-books/">ジュエルブックス<b>2</b></a></li>
         <li><a href="label/gagaga-books/">ガガガブックス<b>1</b></a></li>
         <li><a href="label/kadokawa/">KADOKAWA単行本<b>1</b></a></li>
