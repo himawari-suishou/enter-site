@@ -131,6 +131,9 @@ main{padding:40px 0 70px}
 .site-footer{background:var(--ink);color:#fff;text-align:center;padding:40px 0 28px;border-top:6px solid var(--orange)}
 .f-logo img{display:block;height:72px;width:auto;margin:0 auto 6px}
 .f-catch{color:var(--orange);font-weight:700}
+.f-links{margin-top:14px;font-size:13px}
+.f-links a{color:#ffb27a;margin:0 10px;text-decoration:none}
+.f-links a:hover{text-decoration:underline}
 .copy{font-size:12px;color:#aaa;margin-top:16px}
 
 /* ---------- smartphone ---------- */

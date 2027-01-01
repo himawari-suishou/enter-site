@@ -67,7 +67,7 @@
 
 <div class="ticker">
   <div class="ticker-in">
-    <span>UPDATE <b id="updated"><!--BUILD:updated-->2026.12.31<!--/BUILD:updated--></b></span>
+    <span>UPDATE <b id="updated"><!--BUILD:updated-->2027.01.02<!--/BUILD:updated--></b></span>
     <span>新刊速報・予約開始・発売情報を随時更新中！</span>
     <span>情報ソースは各出版社・レーベルの公式ページです（ページ下部にまとめて掲載）</span>
   </div>
@@ -80,6 +80,14 @@
       <h2 id="labels-ttl" class="labels-ttl"><span class="en">LABELS</span><span class="ja">レーベル</span></h2>
       <p id="label-notice" class="label-notice" aria-live="polite"><!--BUILD:label-notice-->最新の4レーベルに新着情報があります（NEWの印）。アイコンを押すとそのレーベルだけ表示します。<!--/BUILD:label-notice--></p>
       <ul id="label-icons" class="label-icons"><!--BUILD:label-icons-->
+      <li class="label-icon is-new">
+        <button type="button" class="li-btn" data-l="KADOKAWA単行本" aria-pressed="false"
+                title="KADOKAWA単行本（2件・新着1件）">
+          <span class="li-mark">KADO KAWA</span>
+          <span class="li-name">KADOKAWA単行本</span>
+          <span class="li-new">NEW 1</span>
+        </button>
+      </li>
       <li class="label-icon is-new">
         <button type="button" class="li-btn" data-l="アース・スター" aria-pressed="false"
                 title="アース・スター（4件・新着3件）">
@@ -104,12 +112,12 @@
           <span class="li-new">NEW 3</span>
         </button>
       </li>
-      <li class="label-icon is-new">
+      <li class="label-icon">
         <button type="button" class="li-btn" data-l="レジーナブックス" aria-pressed="false"
-                title="レジーナブックス（15件・新着4件）">
+                title="レジーナブックス（15件）">
           <span class="li-mark">レジーナ</span>
           <span class="li-name">レジーナブックス</span>
-          <span class="li-new">NEW 4</span>
+          
         </button>
       </li>
       <li class="label-icon">
@@ -441,14 +449,6 @@
         </button>
       </li>
       <li class="label-icon">
-        <button type="button" class="li-btn" data-l="KADOKAWA単行本" aria-pressed="false"
-                title="KADOKAWA単行本（1件）">
-          <span class="li-mark">KADO KAWA</span>
-          <span class="li-name">KADOKAWA単行本</span>
-          
-        </button>
-      </li>
-      <li class="label-icon">
         <button type="button" class="li-btn" data-l="ハガネ文庫" aria-pressed="false"
                 title="ハガネ文庫（1件）">
           <span class="li-mark">ハガネ</span>
@@ -495,6 +495,18 @@
     <section id="news" class="sec tab-panel" role="tabpanel" aria-labelledby="tab-news">
       <h2 class="sec-ttl"><span class="en">NEWS</span><span class="ja">新刊速報</span></h2>
       <ul id="news-list" class="news-list"><!--BUILD:news-list-->
+      <li class="news-group"><div class="date-head"><time datetime="2027-01-25">2027年1月25日</time><span class="label-tag">KADOKAWA単行本</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="KADOKAWA単行本">
+        <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322608000759/" target="_blank" rel="noopener">たのしい異世界ハクスラ生活、あるいは超紳士的英雄譚 2　戦士にラブ・ソングを　～捨て犬少女と陽だまりの日々～</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049723417" target="_blank" rel="noopener">Amazon予約受付中</a></span>
+      </li></ul>
+      </li>
+      <li class="news-group"><div class="date-head"><time datetime="2027-01-29">2027年1月29日</time><span class="label-tag">KADOKAWA単行本</span></div>
+        <ul class="news-sub">
+      <li class="news-item" data-label="KADOKAWA単行本">
+        <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322609002275/" target="_blank" rel="noopener">病弱な幼馴染を優先する夫とはさよならです。 ～今更溺愛されても許せません～</a></span>
+      </li></ul>
+      </li>
       <li class="news-group"><div class="date-head"><time datetime="2027-01">2027年1月 予定</time><span class="label-tag">アース・スター</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="アース・スター">
@@ -558,7 +570,7 @@
         <span class="news-main"><a class="news-title" href="https://www.sbcr.jp/product/4815650797/" target="_blank" rel="noopener">秋の桜には近づかないでください</a></span>
       </li></ul>
       </li>
-      <li class="news-group"><div class="date-head"><time datetime="2027-01-29">2027年1月29日</time><span class="label-tag">レジーナブックス</span><span class="dh-count">4冊</span></div>
+      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01-29">2027年1月29日</time><span class="label-tag">レジーナブックス</span><span class="dh-count">4冊</span></div>
         <ul class="news-sub">
       <li class="news-item" data-label="レジーナブックス">
         <span class="news-main"><a class="news-title" href="https://regina.alphapolis.co.jp/recently/tankou" target="_blank" rel="noopener">今はもう、別の人の妻なので</a></span><p class="book-note">公式は「2027年01月29日頃出荷予定」</p>
@@ -1480,12 +1492,6 @@
       </li>
       <li class="news-item" data-label="電撃の新文芸">
         <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322605000472/" target="_blank" rel="noopener">モンスターあふれる世界を外れスキル【日用品マスター】で生き延びる 2　～バールで野生動物を狩ってたら、それS級モンスターだと外野がうるさいんだが？～</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049524163" target="_blank" rel="noopener">Amazon予約受付中</a></span>
-      </li></ul>
-      </li>
-      <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01-25">2027年1月25日</time><span class="label-tag">KADOKAWA単行本</span></div>
-        <ul class="news-sub">
-      <li class="news-item" data-label="KADOKAWA単行本">
-        <span class="news-main"><a class="news-title" href="https://www.kadokawa.co.jp/product/322608000759/" target="_blank" rel="noopener">たのしい異世界ハクスラ生活、あるいは超紳士的英雄譚 2　戦士にラブ・ソングを　～捨て犬少女と陽だまりの日々～</a> <a class="news-rsv" href="https://www.amazon.co.jp/dp/4049723417" target="_blank" rel="noopener">Amazon予約受付中</a></span>
       </li></ul>
       </li>
       <li class="news-group nf-more"><div class="date-head"><time datetime="2027-01-18">2027年1月18日</time><span class="label-tag">ガガガブックス</span></div>
@@ -9987,9 +9993,9 @@
         <li><a href="label/earthstar-bunko/">アース・スター文庫<b>3</b></a></li>
         <li><a href="label/dragon-novels/">ドラゴンノベルス<b>3</b></a></li>
         <li><a href="label/earthstar/">アース・スター<b>3</b></a></li>
+        <li><a href="label/kadokawa/">KADOKAWA単行本<b>2</b></a></li>
         <li><a href="label/jewel-books/">ジュエルブックス<b>2</b></a></li>
         <li><a href="label/gagaga-books/">ガガガブックス<b>1</b></a></li>
-        <li><a href="label/kadokawa/">KADOKAWA単行本<b>1</b></a></li>
         <li><a href="label/fujimi-mystery-bunko/">富士見ミステリー文庫<b>1</b></a></li>
         <li><a href="label/d-novel/">Dノベル<b>1</b></a></li>
         <li><a href="label/d-novel-f/">Dノベルf<b>1</b></a></li>
@@ -10009,7 +10015,7 @@
       <p class="sec-lead">掲載している新刊情報の出典です（表示中の作品の分）。</p>
       <ul id="source-list" class="source-list"><!--BUILD:source-list-->
       <li><a href="https://www.kadokawa.co.jp/" target="_blank" rel="noopener">KADOKAWA公式</a>
-        <span class="src-meta">191件／電撃文庫・電撃の新文芸・富士見ファンタジア文庫・MF文庫J・MFブックス・KADOKAWA単行本・角川スニーカー文庫・角川ビーンズ文庫・eb!ブックス・富士見ミステリー文庫・ドラゴンノベルス・ジュエルブックス・カドカワBOOKS・ミアNOVELS・ビーズログ文庫</span></li>
+        <span class="src-meta">192件／電撃文庫・電撃の新文芸・富士見ファンタジア文庫・MF文庫J・MFブックス・KADOKAWA単行本・角川スニーカー文庫・角川ビーンズ文庫・eb!ブックス・富士見ミステリー文庫・ドラゴンノベルス・ジュエルブックス・カドカワBOOKS・ミアNOVELS・ビーズログ文庫</span></li>
       <li><a href="https://www.tobooks.jp/" target="_blank" rel="noopener">TOブックス公式</a>
         <span class="src-meta">71件／LEVINノベルス・TOブックス・Celicaノベルス</span></li>
       <li><a href="https://over-lap.co.jp/" target="_blank" rel="noopener">オーバーラップ公式</a>
@@ -10062,6 +10068,7 @@
   <div class="inner">
     <p class="f-logo"><img src="assets/logo-transparent.png" alt="エンター！" width="240" height="80" loading="lazy"></p>
     <p class="f-catch">最新情報をみんなにお届け！</p>
+    <p class="f-links"><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></p>
     <p class="copy">&copy; 2026 エンター</p>
   </div>
 </footer>

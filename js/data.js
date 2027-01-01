@@ -28,7 +28,7 @@
    ・それ以外                           → 「新刊速報」 タイトル＋情報ソースのリンク
    ============================================================ */
 
-const SITE_UPDATED = "2026-12-31";
+const SITE_UPDATED = "2027-01-02";
 
 /* Amazonアソシエイトのトラッキングタグ（取得したら入れる。例："enter-22"） */
 const AMAZON_TAG = "";
@@ -352,6 +352,8 @@ const BOOKS = [
   { title: "たのしい異世界ハクスラ生活、あるいは超紳士的英雄譚 2　戦士にラブ・ソングを　～捨て犬少女と陽だまりの日々～", added: "2026-11-20", label: "KADOKAWA単行本", date: "2027-01-25",
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322608000759/" },
     check: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, amazonAsin: "4049723417", reservationConfirmed: true, amazonChecked: "2026-11-22" },
+  { title: "病弱な幼馴染を優先する夫とはさよならです。 ～今更溺愛されても許せません～", added: "2027-01-02", label: "KADOKAWA単行本", date: "2027-01-29",
+    source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002275/" }, isbn: "9784049526417" },
   { title: "巡礼中の聖女をもてなしたら家に居着いて旅立たないんだが", added: "2026-11-20", label: "角川スニーカー文庫", date: "2027-01-29",
     source: { name: "KADOKAWA公式", url: "https://www.kadokawa.co.jp/product/322609002118/" },
     check: { name: "ラノベの杜", url: "https://ranobe-mori.net/" }, amazonAsin: "4041181526", reservationConfirmed: true, amazonChecked: "2026-11-20" },

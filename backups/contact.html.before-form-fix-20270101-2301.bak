@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff6a00">
+  <title>お問い合わせ｜エンター</title>
+  <link rel="canonical" href="https://enter-site.jp/contact.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <style>
+    :root {
+      --orange: #ff6a00;
+      --orange-dark: #e05500;
+      --orange-pale: #fff3ea;
+      --text: #222;
+      --muted: #666;
+      --line: #f0d9c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      color: var(--text);
+      background: #fafafa;
+      line-height: 1.8;
+    }
+    a { color: var(--orange-dark); }
+    .site-header {
+      background: #fff;
+      border-bottom: 4px solid var(--orange);
+    }
+    .site-header .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    .site-header .logo img { height: 44px; width: auto; display: block; }
+    .site-header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .site-header nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .site-header nav a span {
+      display: block;
+      color: var(--orange);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    .site-header nav a:hover { color: var(--orange-dark); }
+    .page-title {
+      background: linear-gradient(135deg, var(--orange), #ff9a3c);
+      color: #fff;
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .page-title p { margin: 0; font-size: 12px; letter-spacing: .2em; font-weight: bold; }
+    .page-title h1 { margin: 4px 0 0; font-size: 26px; }
+    main {
+      max-width: 800px;
+      margin: 24px auto 40px;
+      padding: 28px 24px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    main h2 {
+      font-size: 18px;
+      margin: 32px 0 10px;
+      padding: 6px 0 6px 12px;
+      border-left: 5px solid var(--orange);
+      background: var(--orange-pale);
+    }
+    main h2:first-of-type { margin-top: 8px; }
+    main ul { padding-left: 1.4em; }
+    .note { color: var(--muted); font-size: 14px; }
+    .date {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      text-align: right;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .site-footer {
+      background: #2b2b2b;
+      color: #eee;
+      text-align: center;
+      padding: 28px 16px 20px;
+      font-size: 13px;
+    }
+    .site-footer img { height: 40px; width: auto; }
+    .site-footer .catch { margin: 6px 0 12px; }
+    .site-footer .links a { color: #ffb27a; margin: 0 10px; text-decoration: none; }
+    .site-footer .links a:hover { text-decoration: underline; }
+    .site-footer .copy { margin-top: 12px; color: #aaa; }
+    @media (max-width: 600px) {
+      .page-title h1 { font-size: 22px; }
+      main { margin: 16px 10px 32px; padding: 20px 16px; }
+    }
+
+    .form-wrap { margin-top: 24px; }
+    .form-wrap iframe { width: 100%; height: 1000px; border: 0; display: block; }
+    .form-placeholder {
+      border: 3px dashed var(--orange);
+      background: var(--orange-pale);
+      color: var(--orange-dark);
+      font-weight: bold;
+      text-align: center;
+      padding: 48px 16px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/"><img src="/assets/logo.png" alt="エンター！"></a>
+      <nav>
+        <a href="/#news"><span>NEWS</span>新刊速報</a>
+        <a href="/#reserve"><span>RESERVE</span>予約受付中</a>
+        <a href="/#onsale"><span>ON SALE</span>発売中</a>
+        <a href="/#label-pages"><span>LABELS</span>レーベル別</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <p>CONTACT</p>
+    <h1>お問い合わせ</h1>
+  </div>
+
+  <main>
+    <p>「エンター」へのご意見・ご感想、掲載内容の誤りのご指摘、権利者の方からのご連絡などは、下のフォームからお送りください。</p>
+    <p>内容を確認のうえ、必要に応じてご入力いただいたメールアドレスへご返信します。返信までお時間をいただく場合があります。</p>
+    <p class="note">いただいた情報の取り扱いについては、<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+
+    <div class="form-wrap">
+      <!-- ★差し替え：下の <div class="form-placeholder">〜</div> の3行を消して、
+           Googleフォームの「送信」→「<>」でコピーした <iframe ...></iframe> を貼りつけてください。
+           iframe の中の width="640" height="…" は消してかまいません（幅と高さは上の style で合わせます）。 -->
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdmeSsb2JXZ1E1EPKCncpPKoWiHNj-D3TjhW9b_Z554JV_uVg/viewform?embedded=true" width="640" height="691" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <img src="/assets/logo-transparent.png" alt="エンター！">
+    <p class="catch">最新情報をみんなにお届け！</p>
+    <p class="links">
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/contact.html">お問い合わせ</a>
+    </p>
+    <p class="copy">© 2026 エンター</p>
+  </footer>
+</body>
+</html>

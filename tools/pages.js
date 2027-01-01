@@ -131,6 +131,7 @@ ${body}
   <div class="inner">
     <p class="f-logo"><img src="${R}assets/logo-transparent.png" alt="エンター！" width="240" height="80" loading="lazy"></p>
     <p class="f-catch">最新情報をみんなにお届け！</p>
+    <p class="f-links"><a href="${R}privacy.html">プライバシーポリシー</a><a href="${R}contact.html">お問い合わせ</a></p>
     <p class="copy">&copy; 2026 エンター</p>
   </div>
 </footer>
