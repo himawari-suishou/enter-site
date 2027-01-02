@@ -50,8 +50,8 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   const context=vm.createContext({Catalog:{...c,todayJst:()=>'2026-11-27',statusOf:b=>c.statusOf(b,'2026-11-18')},document:doc,window:{matchMedia(){return {addEventListener(){}};}},setInterval(){}});
   vm.runInContext(fs.readFileSync('js/data.js','utf8')+fs.readFileSync('js/main.js','utf8'),context);
   assert.equal(el('count-onsale').textContent,87);
-  assert.equal(el('count-reserve').textContent,333);
-  assert.equal(el('count-news').textContent,533);
+  assert.equal(el('count-reserve').textContent,352);
+  assert.equal(el('count-news').textContent,539);
   // 予約受付中は発売月ごとに区切る・点滅はしない
   // 月の並びは遅い月が先頭（2月→1月→12月→11月）
   assert.match(el('reserve-grid').innerHTML, /<b>2<\/b>月発売[\s\S]*<b>1<\/b>月発売[\s\S]*<b>12<\/b>月発売[\s\S]*<b>11<\/b>月発売/);
@@ -81,7 +81,7 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   assert.match(el('label-notice').textContent, /レーベルに新着情報があります/);
   // アイコンを押すとそのレーベルだけ表示、もう一度押すと全件に戻る
   // 新刊速報には予約が始まった本も残し、「Amazon予約受付中」の印を付ける
-  assert.equal((el('news-list').innerHTML.match(/class="news-rsv"/g)||[]).length, 333);
+  assert.equal((el('news-list').innerHTML.match(/class="news-rsv"/g)||[]).length, 352);
   assert.match(el('news-list').innerHTML, /異世界公務員[\s\S]*?Amazon予約受付中/);
   // 発売前の本は全部の月の分を載せる（電撃文庫は2月刊が出ていても12月刊を残す）
   assert.match(el('news-list').innerHTML, /凡人転生の努力無双７/);
@@ -103,7 +103,7 @@ test('画面描画・レーベルアイコン・メニューを実行検証す�
   assert.match(el('label-notice').textContent,/「DREノベルス」だけを表示中/);
   assert.match(el('label-icons').innerHTML,/is-selected[^"]*">\s*<button[^>]*data-l="DREノベルス"/);
   press('DREノベルス');
-  assert.equal(el('count-news').textContent,533);
+  assert.equal(el('count-news').textContent,539);
   press('電撃文庫'); press('電撃文庫');
   assert.equal(el('count-onsale').textContent,87);
   el('menu-toggle').events.click();
